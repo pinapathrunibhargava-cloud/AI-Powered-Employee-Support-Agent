@@ -1,0 +1,143 @@
+ACME ENTERPRISE - TECHNICAL SUPPORT GUIDE
+Document Classification: Approved Fictional Demonstration Guide
+Applies To: All Acme Enterprise Employees (Bengaluru, Mumbai, Hyderabad, and Remote/Hybrid)
+IT Support Hours: Monday to Friday, 8:30 AM - 8:00 PM IST (Emergency Production Outage On-Call on Weekends)
+
+========================================================================
+1. IT SUPPORT SCOPE AND HR BOUNDARY
+========================================================================
+This guide provides self-service troubleshooting steps and IT Support Desk contact channels for corporate laptops, VPN, SSO passwords, Multi-Factor Authentication (MFA), email, DNS, printers, and software requests at Acme Enterprise.
+
+Critical Distinction Between IT Support and HR Support:
+- IT Support Desk handles hardware repairs, OS updates, VPN connectivity, password resets, MFA device re-binding, email client errors, and workstation networking.
+- HR Personnel (via Employee Support AI Portal -> HR Support Tickets) handle leave approvals, payroll/benefits, policy clarifications, workplace/HR operations, and "Onboarding & Access" HR portal/role provisioning tickets.
+- IMPORTANT: The Employee Support AI Agent can answer technical guidance questions using this document and can stage HR Support Tickets after confirmation, but the AI Agent strictly CANNOT create IT Helpdesk tickets, unlock corporate passwords, reset MFA tokens, or execute commands on employee machines.
+
+========================================================================
+2. IT SUPPORT HOURS AND FICTIONAL CONTACT CHANNELS
+========================================================================
+- Self-Service IT Portal: it-desk.acme-enterprise.internal (fictional corporate intranet URL)
+- IT Support Email: it-helpdesk@acme-enterprise.demo
+- Internal IT Helpdesk Extension: Ext. 4400
+- Standard IT Desk Hours: Monday to Friday, 8:30 AM - 8:00 PM IST
+- Weekend / After-Hours Coverage: Reserved strictly for Severity-1 production infrastructure outages or lost/stolen company laptops. General workstation requests sent after hours are queued for 8:30 AM IST the next business day.
+
+========================================================================
+3. LOGIN AND PASSWORD LOCKOUTS
+========================================================================
+3.1 Five-Attempt Lockout Rule
+Corporate SSO passwords lock automatically for 15 minutes after 5 consecutive failed sign-in attempts.
+
+3.2 What To Do During a Lockout
+  1. Wait 15 minutes without retrying sign-in attempts (retrying during the lock window may extend lock timers on cached clients).
+  2. Verify Caps Lock is off and confirm you are typing your current passphrase rather than an old password.
+  3. After 15 minutes, test sign-in once on the Enterprise SSO Portal.
+  4. If lockout persists or you forgot your passphrase, contact IT Support (Ext. 4400 or it-helpdesk@acme-enterprise.demo) with employee code verification (e.g., EMP-1042).
+
+3.3 Employee Support AI Portal Login Issues
+For account status issues specifically tied to the Employee Support AI Portal (no public self-registration is allowed), contact HR Operations (hr-support@acme-enterprise.demo) to confirm your account is active.
+
+========================================================================
+4. MULTI-FACTOR AUTHENTICATION (MFA) ISSUES AND ERR_MFA_LOCKED
+========================================================================
+4.1 Common MFA Push Failure Steps
+  1. Confirm your mobile device has active Wi-Fi or cellular data and system clock is set to automatic network time.
+  2. Open the authenticator app manually to refresh pending push requests if notifications do not pop up.
+  3. If prompted for a one-time verification code instead of push, type the current 6-digit code before expiration.
+
+4.2 Handling Error Code ERR_MFA_LOCKED
+Too many consecutive invalid MFA challenges or device drift trigger error code ERR_MFA_LOCKED.
+Steps to resolve:
+  1. Stop submitting additional MFA retries immediately.
+  2. Capture a screenshot showing the ERR_MFA_LOCKED timestamp and your employee code.
+  3. Submit an IT Support request on it-desk.acme-enterprise.internal (or email it-helpdesk@acme-enterprise.demo) requesting an MFA token reset; if the lockout occurred during Week 1 setup, also confirm your Onboarding & Access setup is active via an HR Support Ticket.
+
+4.3 Replacing or Losing a Registered Phone
+Never wipe or decommission an old phone before contacting IT Support to migrate MFA enrollment; otherwise you will require live identity verification before IT re-provisions MFA.
+
+========================================================================
+5. COMPANY VPN CONNECTION TROUBLESHOOTING
+========================================================================
+Follow these five documented steps in order whenever corporate VPN fails to connect:
+
+  Step 1 - Verify Active Internet & MFA Prompt:
+    Confirm your home/office internet loads standard external web pages and approve any pending MFA push prompt on your registered phone.
+
+  Step 2 - Refresh SSO Session:
+    Open the Enterprise SSO Portal in your browser and confirm your corporate session is active and not expired.
+
+  Step 3 - Switch VPN Gateway Profile:
+    If the primary VPN gateway fails to connect or times out, switch from "corp-vpn-primary" to the backup profile "corp-vpn-backup" in your VPN client.
+
+  Step 4 - Clear Stale DNS Cache and Reconnect:
+    Disconnect from the VPN client completely, wait 10 seconds, flush your local DNS cache, and reconnect:
+    - Windows Command Prompt: run "ipconfig /flushdns"
+    - Restart the VPN client and connect first to corp-vpn-primary (or corp-vpn-backup if primary remains unreachable).
+
+  Step 5 - Escalate Persistent VPN Failures:
+    If authentication still fails with ERR_MFA_LOCKED or an expired device certificate error, collect the VPN log timestamp and error screenshot and escalate to IT Support (it-helpdesk@acme-enterprise.demo) while confirming your Onboarding & Access setup is active.
+
+========================================================================
+6. INTERNET, WI-FI, AND DNS TROUBLESHOOTING
+========================================================================
+6.1 Office Wi-Fi Issues (Bengaluru, Mumbai, Hyderabad)
+- Connect only to the authenticated corporate wireless network using SSO credentials; guest Wi-Fi does not grant access to internal Code & Artifact Repository or intranet portals.
+- If a webpage resolves on mobile data but fails on your laptop, flush DNS ("ipconfig /flushdns" on Windows) and toggle Wi-Fi off for 10 seconds.
+
+6.2 Home / Hybrid Network Recommendations
+- Sit within strong Wi-Fi signal range or use Ethernet during video standups.
+- Disable consumer third-party VPN apps or browser proxy plugins before launching corp-vpn-primary or corp-vpn-backup, as split-tunnel conflicts cause DNS drops.
+
+========================================================================
+7. EMAIL AND CALENDAR TROUBLESHOOTING
+========================================================================
+- Desktop Client Sync Stuck: Sign out and re-authenticate through the Enterprise SSO Portal in Webmail first to verify credentials are unlocked.
+- Missing Shared Calendar or Distribution Lists: Confirm with your manager which engineering or department mailing list is required, then log an access request with IT Support (for mail groups) or HR Operations (for department updates).
+- Suspicious Phishing Email: Never click links or download attachments; report immediately to it-helpdesk@acme-enterprise.demo and delete nothing until IT confirms receipt.
+
+========================================================================
+8. SOFTWARE INSTALLATION REQUESTS
+========================================================================
+8.1 Pre-Approved Role Bundles
+Core applications (Employee Support AI Portal, Enterprise SSO Portal, Corporate Mail & Calendar, and post-security-training Code & Artifact Repository) are provisioned automatically during onboarding.
+
+8.2 Requesting Specialized Software Licenses
+To request specialized software outside your default role bundle:
+  1. Obtain written justification from your department manager.
+  2. Open an HR Support Ticket under the "Onboarding & Access" category (for license/procurement alignment) OR log a software deployment ticket in it-desk.acme-enterprise.internal referencing the manager approval.
+  3. Never install unauthorized pirated software, unverified browser extensions, or personal cloud sync clients on company laptops.
+
+========================================================================
+9. HARDWARE, LAPTOP, PRINTER, AND PERIPHERAL TROUBLESHOOTING
+========================================================================
+9.1 Laptop Performance & Battery Checks
+- Restart the laptop at least once weekly to apply OS security patches.
+- Verify at least 15% free disk space remains and close unused memory-heavy containers if fans run continuously.
+- If physical hardware (keyboard, display, battery swelling, charger fault) fails, book an IT Hardware Swap at your hub's IT desk (or email it-helpdesk@acme-enterprise.demo for courier replacement if working remotely).
+
+9.2 Office Printers & Docking Stations
+- Verify you selected the secure corporate print queue and tap your employee badge at the hub multifunction printer.
+- Unplug USB-C dock power for 15 seconds if external monitors fail to wake.
+
+========================================================================
+10. ESCALATION PROCEDURES AND SECURITY PRECAUTIONS
+========================================================================
+Escalation Tiers:
+- Level 1 (IT Helpdesk, 8:30 AM - 8:00 PM IST): Password lockouts beyond 15 minutes, MFA reset, VPN/DNS errors, software installs.
+- Level 2 (Infrastructure & Security Team): Certificate expirations, suspected phishing/malware, lost or stolen encrypted laptops (report within 1 hour of discovery).
+- HR Escalation Boundary: Always route HR leave, payroll, or policy issues to HR Support Tickets—never submit confidential medical or salary documents to IT Support.
+
+========================================================================
+11. FREQUENTLY ASKED TECHNICAL SUPPORT QUESTIONS (FAQ)
+========================================================================
+Q1: How long am I locked out after entering the wrong corporate password 5 times?
+A: 5 consecutive failed sign-in attempts trigger an automatic 15-minute lockout. Wait 15 minutes before retrying, or contact IT Support with your employee code if still locked out.
+
+Q2: What should I try if corp-vpn-primary fails to connect?
+A: Verify internet & MFA push, refresh your SSO session, switch to corp-vpn-backup, disconnect for 10 seconds and run ipconfig /flushdns on Windows before reconnecting.
+
+Q3: What does ERR_MFA_LOCKED mean and can the AI Assistant unlock it?
+A: ERR_MFA_LOCKED indicates your MFA factor is locked after repeated failed challenges or drift. The AI Assistant cannot unlock MFA or create IT tickets; stop retrying and escalate with screenshots to IT Support (it-helpdesk@acme-enterprise.demo).
+
+Q4: Can I ask the AI Assistant to submit an IT laptop repair ticket for me?
+A: No. The AI Assistant only supports HR Support Tickets (Payroll & Benefits, Leave & Attendance, Policy Clarification, Onboarding & Access, Workplace & HR Operations). Contact it-helpdesk@acme-enterprise.demo or it-desk.acme-enterprise.internal for laptop hardware issues.

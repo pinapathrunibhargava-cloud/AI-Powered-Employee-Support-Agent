@@ -1,0 +1,26 @@
+{
+  "readonly_api_latency_ms": {
+    "/api/v1/health": 12.31,
+    "/api/v1/auth/me": 17.83,
+    "/api/v1/employee/leave-balance": 26.82,
+    "/api/v1/employee/leave-requests": 28.81,
+    "/api/v1/employee/tickets": 16.79,
+    "/api/v1/assistant/conversations": 14.32
+  },
+  "proxy_and_db_health": {
+    "frontend_root_ms": 4.45,
+    "proxy_health_ms": 6.78,
+    "kb_docs_count": 6,
+    "indexed_docs_count": 6,
+    "total_chunks": 103,
+    "kb_list_ms": 11.3,
+    "hr_tickets_ms": 9.15
+  },
+  "controlled_live_ai": {
+    "rag_query_ms": 5152.39,
+    "rag_citations_count": 3,
+    "agent_readonly_ms": 32217.87,
+    "agent_tool_name": "check_leave_balance",
+    "conversation_detail_ms": 14.62
+  }
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.7.0">
+  <diagram id="system-architecture-and-docker-deployment" name="System Architecture and Docker Deployment">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="compose-group" value="&lt;b&gt;Docker Compose Project: employee-support-agent (Network: employee_support_agent_network)&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[Isolated Container Stack]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="260" y="76" width="910" height="754" as="geometry" />
+        </mxCell>
+        <mxCell id="client-browser" value="&lt;b&gt;User Browser&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[Client Layer]&lt;/i&gt;&amp;lt;br&amp;gt;Employee Portal (Primary)&amp;lt;br&amp;gt;HR Operations Dashboard&amp;lt;br&amp;gt;React + TypeScript + Vite&amp;lt;br&amp;gt;Tailwind CSS + Axios" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="28" y="230" width="195" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-frontend" value="&lt;b&gt;frontend Service&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[Host :5174 -&amp;gt; Container :80]&lt;/i&gt;&amp;lt;br&amp;gt;employee-support-agent-frontend&amp;lt;br&amp;gt;Nginx Static SPA Server&amp;lt;br&amp;gt;Reverse Proxy: /api/ -&amp;gt; :8000&amp;lt;br&amp;gt;deployment/docker/nginx.conf" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="290" y="230" width="215" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-backend-group" value="&lt;b&gt;backend Service (employee-support-agent-backend) | Host :8002 -&amp;gt; Container :8000&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[FastAPI / Python 3.12]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#3730A3;fontColor=#1E1B4B;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="555" y="120" width="585" height="375" as="geometry" />
+        </mxCell>
+        <mxCell id="be-api" value="&lt;b&gt;REST API &amp;amp; Security Layer&lt;/b&gt;&amp;lt;br&amp;gt;FastAPI /api/v1 Routers&amp;lt;br&amp;gt;HS256 JWT Authentication&amp;lt;br&amp;gt;RBAC: require_employee / require_hr&amp;lt;br&amp;gt;Pydantic v2 Validation (extra=&amp;quot;forbid&amp;quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4338CA;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="575" y="165" width="260" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="be-services" value="&lt;b&gt;Domain &amp;amp; Persistence Services&lt;/b&gt;&amp;lt;br&amp;gt;employee, leave, ticket services&amp;lt;br&amp;gt;knowledge_base_service, storage&amp;lt;br&amp;gt;conversation_service (0005)&amp;lt;br&amp;gt;SQLAlchemy 2.0 + Alembic (0001-0005)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4338CA;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="855" y="165" width="265" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="be-rag" value="&lt;b&gt;RAG &amp;amp; Local Embedding Engine&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[Local CPU Inference]&lt;/i&gt;&amp;lt;br&amp;gt;document_processor.py (1000/150)&amp;lt;br&amp;gt;indexing_service.py + rag_service.py&amp;lt;br&amp;gt;sentence-transformers/&amp;lt;br&amp;gt;all-MiniLM-L6-v2 (384-d L2-norm)&amp;lt;br&amp;gt;top_k=5, cosine &amp;gt;=0.35, &amp;lt;=8000 chars" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="575" y="295" width="260" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="be-agent" value="&lt;b&gt;AI Agent &amp;amp; Groq Orchestrator&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[5 Authorized Tools Only]&lt;/i&gt;&amp;lt;br&amp;gt;agent_service.py + agent_tools.py&amp;lt;br&amp;gt;groq_service.py (parallel_tool_calls=False)&amp;lt;br&amp;gt;3 Read-Only + 2 Confirmed Write Tools&amp;lt;br&amp;gt;PendingAgentAction (15m TTL, HMAC-SHA256)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="855" y="295" width="265" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-mysql" value="&lt;b&gt;mysql Service (MySQL 8.4)&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[Host :3307 -&amp;gt; Container :3306]&lt;/i&gt;&amp;lt;br&amp;gt;employee-support-agent-mysql&amp;lt;br&amp;gt;employees, leave_balances, leave_requests&amp;lt;br&amp;gt;hr_tickets, ticket_comments&amp;lt;br&amp;gt;knowledge_documents, document_chunks&amp;lt;br&amp;gt;pending_agent_actions&amp;lt;br&amp;gt;assistant_conversations, assistant_messages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="555" y="530" width="310" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="vol-mysql" value="&lt;b&gt;Volume: employee_support_agent_mysql_data&lt;/b&gt;&amp;lt;br&amp;gt;Mounted at /var/lib/mysql&amp;lt;br&amp;gt;Persists relational &amp;amp; conversation records" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="555" y="730" width="310" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="vol-docs" value="&lt;b&gt;Volume: employee_support_agent_documents&lt;/b&gt;&amp;lt;br&amp;gt;Mounted at /app/data&amp;lt;br&amp;gt;Original uploads &amp;amp; extracted text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="895" y="530" width="245" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="vol-chroma" value="&lt;b&gt;Persistent ChromaDB&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[employee_support_knowledge]&lt;/i&gt;&amp;lt;br&amp;gt;Volume: employee_support_agent_chroma_data&amp;lt;br&amp;gt;Mounted at /app/data/chromadb&amp;lt;br&amp;gt;Cosine HNSW vector index (384-d)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="895" y="675" width="245" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-groq" value="&lt;b&gt;Groq Cloud API&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[External LLM Service]&lt;/i&gt;&amp;lt;br&amp;gt;Model: openai/gpt-oss-120b&amp;lt;br&amp;gt;temperature=0.2, timeout=30s&amp;lt;br&amp;gt;Grounded RAG synthesis &amp;amp;&amp;lt;br&amp;gt;Native tool selection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;dashed=1;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="295" width="210" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-boundary" value="&lt;b&gt;Trust &amp;amp; Access Boundary&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[Enforced in Backend]&lt;/i&gt;&amp;lt;br&amp;gt;LLM has NO direct MySQL access.&amp;lt;br&amp;gt;All DB reads/writes go through&amp;lt;br&amp;gt;JWT-authenticated FastAPI&amp;lt;br&amp;gt;services &amp;amp; HMAC confirmation." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#BE123C;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="530" width="210" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTP :5174" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#2563EB;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="223" y="310" as="sourcePoint" />
+            <mxPoint x="290" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="Proxy /api/ :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3730A3;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#3730A3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="310" as="sourcePoint" />
+            <mxPoint x="575" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="530" y="310" />
+              <mxPoint x="530" y="218" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#4338CA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="835" y="218" as="sourcePoint" />
+            <mxPoint x="855" y="218" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#4338CA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="705" y="270" as="sourcePoint" />
+            <mxPoint x="705" y="295" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338CA;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#4338CA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="987" y="270" as="sourcePoint" />
+            <mxPoint x="987" y="295" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="RAG Context" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="835" y="382" as="sourcePoint" />
+            <mxPoint x="855" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="HTTPS Groq SDK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#D97706;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="382" as="sourcePoint" />
+            <mxPoint x="1205" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="SQLAlchemy + PyMySQL (:3306)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A5F;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#1E3A5F;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="865" y="270" as="sourcePoint" />
+            <mxPoint x="710" y="530" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="865" y="505" />
+              <mxPoint x="710" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#475569;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="705" as="sourcePoint" />
+            <mxPoint x="710" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="Store Files" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#475569;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="987" y="470" as="sourcePoint" />
+            <mxPoint x="987" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Vector Upsert &amp;amp; Cosine Query" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="705" y="470" as="sourcePoint" />
+            <mxPoint x="1018" y="675" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="705" y="505" />
+              <mxPoint x="1018" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,147 @@
+ACME ENTERPRISE - EMPLOYEE ONBOARDING GUIDE
+Document Classification: Approved Fictional Demonstration Guide
+Applies To: Newly Hired Full-Time Employees, Onboarding Buddies, Managers, HR, and IT Support
+Standard Workweek Reference: Monday to Friday, 9:30 AM - 6:30 PM IST
+
+========================================================================
+1. COMPANY INTRODUCTION AND WELCOME
+========================================================================
+Welcome to Acme Enterprise. Acme Enterprise is a technology-driven software engineering and enterprise cloud services organization operating across three fictional Indian hubs: Bengaluru Corporate Headquarters, Mumbai Design & Client Studio, and Hyderabad Cloud & Infrastructure Hub.
+
+Our onboarding program ensures every new hire smoothly transitions into their role during Week 1 with verified identity credentials, secure workstation hardware, compliance readiness, benefits activation, and clear team alignment.
+
+========================================================================
+2. RECRUITMENT-TO-JOINING HANDOVER AND PRE-JOINING CHECKLIST
+========================================================================
+2.1 HR Pre-Joining Handover (5 Business Days Before Start Date)
+Once a candidate signs the offer letter, HR sends a Welcome Packet to the new hire's personal email confirming:
+  - Reporting office location (Bengaluru, Mumbai, or Hyderabad) and Day 1 start time (9:30 AM IST).
+  - Assigned HR onboarding coordinator (Priya Sharma, HR Executive) and reporting manager name.
+  - Pre-joining document submission instructions.
+
+2.2 New-Hire Pre-Joining Checklist (Complete Before Day 1)
+  1. Upload scanned verification copies of government photo ID, PAN/tax identifier, educational certificates, and prior relieving letter (if applicable) to the HR pre-boarding portal.
+  2. Confirm laptop shipping address (for hybrid/remote setup) or in-office pickup hub.
+  3. Prepare bank account details (account number, IFSC/branch code) for Day 3-4 payroll registration.
+
+========================================================================
+3. JOINING FORMALITIES AND REQUIRED DOCUMENTS (DAY 1 MORNING)
+========================================================================
+On Day 1 morning, HR conducts joining verification in person (at the assigned office) or via verified video check-in. Employees must keep originals/verified copies of:
+  - Government-issued photo identification and address proof.
+  - Tax identifier and cancelled bank cheque or bank statement header for salary credit.
+  - Signed employment agreement, Non-Disclosure Agreement (NDA), and Confidentiality acknowledgment.
+  - Emergency contact name and telephone number.
+  - Dependent details (names, dates of birth, relationship) if enrolling family members in group health insurance.
+
+========================================================================
+4. DETAILED WEEK 1 SCHEDULE (DAYS 1 TO 5)
+========================================================================
+Every new hire follows a structured five-day Week 1 onboarding schedule:
+
+------------------------------------------------------------------------
+DAY 1: IDENTITY ACTIVATION, EQUIPMENT SETUP, AND HR WELCOME
+------------------------------------------------------------------------
+  09:30 AM - 10:30 AM IST | HR Welcome & Joining Verification
+    - Meet HR representative (Priya Sharma, HR Executive) to verify joining documents and receive employee code (e.g., EMP-XXXX) and temporary corporate login credentials.
+  10:30 AM - 12:00 PM IST | Account, SSO, and MFA Activation
+    - Sign in to the Enterprise SSO Portal using temporary HR credentials.
+    - Activate Corporate Mail & Calendar account.
+    - Register corporate mobile authenticator for Multi-Factor Authentication (MFA).
+    - Update temporary password to a strong unique passphrase (minimum 12 characters).
+  12:00 PM - 01:00 PM IST | IT Workstation & Laptop Provisioning
+    - Verify full-disk encryption (BitLocker on Windows / FileVault on macOS) with IT Operations.
+    - Confirm endpoint security agent is active and test primary VPN profile (corp-vpn-primary) and backup profile (corp-vpn-backup).
+  01:00 PM - 02:00 PM IST | Lunch Break
+  02:00 PM - 04:00 PM IST | Employee Support AI Portal & Manager Welcome
+    - Sign in to the Employee Support AI Portal with provisioned credentials.
+    - Meet your reporting manager and assigned onboarding buddy for a 30-minute welcome call and workspace tour.
+  04:00 PM - 06:30 PM IST | Setup Verification & First-Day Wrap-Up
+    - Confirm Team Chat access and review Week 1 calendar invites.
+
+------------------------------------------------------------------------
+DAY 2: TOOLS ACCESS AND SECURITY AWARENESS TRAINING
+------------------------------------------------------------------------
+  09:30 AM - 12:30 PM IST | Mandatory Information Security & Data Privacy Training
+    - Complete Module 1: Information Security Awareness (phishing defense, credential protection, device locking).
+    - Complete Module 2: Data Privacy & Confidential Information Handling.
+  02:00 PM - 04:30 PM IST | Core Applications Verification
+    - Verify access to Corporate Mail & Calendar, Corporate Cloud Document Drive, and Team Chat.
+    - For Engineering and Platform hires: once Security Awareness Training completion is recorded, IT provisions access to the Code & Artifact Repository.
+  04:30 PM - 06:30 PM IST | Knowledge Base Exploration
+    - Read Acme Enterprise's Leave Policy, Technical Support Guide, and Internal Workflow Guidelines inside the Employee Support AI Portal.
+
+------------------------------------------------------------------------
+DAY 3: WORKPLACE CONDUCT TRAINING AND BENEFITS INITIATION
+------------------------------------------------------------------------
+  09:30 AM - 12:00 PM IST | Mandatory Code of Conduct & Responsible AI Training
+    - Complete Module 3: Workplace Code of Conduct and Anti-Harassment Standards.
+    - Complete Module 4: Responsible AI Usage Guidelines (never paste customer PII, secrets, or proprietary keys into unapproved public AI tools).
+  02:00 PM - 05:30 PM IST | HR Benefits & Payroll Verification (Day 3-4 Window)
+    - Verify bank account routing, tax declaration preferences, and statutory provident/tax filings.
+    - Review group health insurance coverage and submit dependent enrollment details if applicable.
+
+------------------------------------------------------------------------
+DAY 4: ROLE-SPECIFIC TRAINING AND HR ORIENTATION SESSION
+------------------------------------------------------------------------
+  09:30 AM - 11:30 AM IST | HR Policies & Leave Entitlement Orientation
+    - Live HR briefing led by Vikram Rao (HR Operations Lead) or Priya Sharma covering:
+      * Standard workweek (Monday-Friday, 9:30 AM - 6:30 PM IST; hybrid schedule).
+      * Fixed 16-day annual leave entitlement (8 Annual, 5 Sick, 3 Casual).
+      * How to use the Employee Support AI Assistant safely (explicit confirmation required for leave requests and HR tickets).
+  11:30 AM - 05:30 PM IST | Role-Specific Functional Onboarding
+    - Engineering: local dev environment setup, branch/PR etiquette, CI/CD test standards.
+    - Product Design: design system library walkthrough, UX review cadence, accessibility standards.
+    - Complete any pending payroll/tax or insurance verification items before Day 4 close.
+
+------------------------------------------------------------------------
+DAY 5: TEAM ORIENTATION, BUDDY CHECK-IN, AND 30-60-90 GOALS
+------------------------------------------------------------------------
+  09:30 AM - 11:30 AM IST | Department Standup & Architecture / Domain Briefing
+    - Join team standup, review sprint board workflows, and shadow current sprint ceremonies.
+  11:30 AM - 01:00 PM IST | 30-60-90 Day Goal Alignment with Manager
+    - Define 30-day learning milestones, 60-day independent delivery goals, and 90-day probation review criteria with your reporting manager.
+  02:00 PM - 04:00 PM IST | Onboarding Buddy Check-In & First-Week Feedback
+    - Confirm zero open access blockers (VPN, Mail, Code Repository, HR Portal) and complete the Week 1 Onboarding Pulse Check.
+
+========================================================================
+5. PROBATION PERIOD AND PERFORMANCE REVIEWS
+========================================================================
+- Probation Duration: All new full-time hires complete a 90-day (3-month) probation period starting from their joining date.
+- Check-Ins: Managers conduct structured feedback checkpoints at Day 30, Day 60, and Day 85 (probation confirmation review).
+- Leave During Probation: Sick Leave and Casual Leave remain available for urgent needs; extended planned Annual Leave during probation requires reporting-manager concurrence before HR review.
+- Confirmation: Upon successful completion of the 90-day review, HR issues a formal confirmation notification.
+
+========================================================================
+6. NEW-HIRE RESPONSIBILITIES
+========================================================================
+- Complete all four compliance/security modules by Day 3 close.
+- Never share SSO passwords, MFA approval codes, or temporary credentials with anyone, including colleagues or IT staff.
+- Raise HR administrative requests (missing HR portal access, payroll/tax verification, dependent insurance) as HR Support Tickets under "Onboarding & Access" or "Payroll & Benefits".
+- Contact the IT Support Desk directly (it-helpdesk@acme-enterprise.demo or it-desk.acme-enterprise.internal) for laptop hardware defects, VPN client software installation, or local OS issues.
+
+========================================================================
+7. HR VS. IT ASSISTANCE DURING ONBOARDING
+========================================================================
+- Use Employee Support AI Portal -> HR Support Tickets ("Onboarding & Access") when:
+  * An access token or portal profile provisioned by HR is missing.
+  * You need specialized role software approval routing (with department manager justification).
+  * You need help with bank details, tax forms, or health insurance dependent enrollment ("Payroll & Benefits").
+- Contact IT Support Desk (it-helpdesk@acme-enterprise.demo, Ext. 4400) when:
+  * Your laptop fails encryption check, hardware peripherals malfunction, or corp-vpn-primary fails after troubleshooting.
+  * Remember: The AI Agent can stage HR Support Tickets after confirmation, NOT IT Helpdesk tickets.
+
+========================================================================
+8. FREQUENTLY ASKED ONBOARDING QUESTIONS (FAQ)
+========================================================================
+Q1: What accounts do I activate on Day 1?
+A: On Day 1, you activate your Corporate Email, Enterprise SSO login, and Multi-Factor Authentication (MFA) using temporary credentials issued by HR, plus complete laptop encryption and VPN verification.
+
+Q2: When do engineering new hires receive Code & Artifact Repository access?
+A: Access to the Code & Artifact Repository is provisioned only after completing the mandatory Information Security Awareness training module (scheduled for Day 2).
+
+Q3: Who do I contact if my health insurance dependent addition needs confirmation?
+A: Raise an HR Support Ticket under "Payroll & Benefits" in the Employee Support AI Portal (either manually in HR Support Tickets or through the AI Assistant confirmation card).
+
+Q4: How long is the probation period at Acme Enterprise?
+A: Probation lasts 90 days (3 months) with manager checkpoints at Day 30, Day 60, and Day 85.

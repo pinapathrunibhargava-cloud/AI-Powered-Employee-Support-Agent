@@ -1,0 +1,152 @@
+ACME ENTERPRISE - COMPANY TOOLS AND ORGANIZATIONAL INFORMATION
+Document Classification: Approved Fictional Organizational Directory & Tools Manual
+Applies To: All Acme Enterprise Personnel Across Bengaluru, Mumbai, and Hyderabad
+Note: All organization details, contacts, and records represent fictional demonstration data.
+
+========================================================================
+1. COMPANY OVERVIEW AND BUSINESS DIVISIONS
+========================================================================
+Acme Enterprise is a fictional B2B cloud software and digital product engineering company headquartered in Bengaluru, India, with specialized regional hubs in Mumbai and Hyderabad. Acme Enterprise builds internal enterprise workflow platforms, developer infrastructure tools, and guided employee experience software.
+
+Core Business Divisions:
+  1. Cloud & Platform Engineering Division: Designs backend APIs, cloud automation, Kubernetes deployment pipelines, and enterprise security tooling.
+  2. Product Experience & Design Division: Leads user research, enterprise SaaS interface design, accessibility compliance, and client usability testing.
+  3. People, Operations & Governance Division: Houses Human Resources (HR), Finance & Payroll Operations, and Internal IT & Workplace Systems.
+
+========================================================================
+2. FICTIONAL OFFICE LOCATIONS
+========================================================================
+1. Bengaluru Corporate Headquarters (Primary Hub)
+   Fictional Address: Technology Park Tower B, Outer Ring Road Sector 4, Bengaluru, IN
+   Functions Hosted: Executive Operations, Engineering, Human Resources HQ, Central IT Support Desk, Finance & Payroll.
+
+2. Mumbai Design & Client Studio
+   Fictional Address: Harbor Business District Block 2, Bandra Kurla Complex Zone 2, Mumbai, IN
+   Functions Hosted: Product Design, UX Research, Client Experience Workshops.
+
+3. Hyderabad Cloud & Infrastructure Hub
+   Fictional Address: Cyber Corridor Phase 3, Madhapur Sector, Hyderabad, IN
+   Functions Hosted: Platform Engineering, Infrastructure Reliability, Security Engineering.
+
+========================================================================
+3. ORGANIZATIONAL STRUCTURE AND DEPARTMENTS
+========================================================================
+Acme Enterprise organizes operations into five functional departments:
+
+  - Engineering: Software and Platform Engineers responsible for application architecture, backend APIs, automated testing, and cloud reliability.
+  - Product Design: Senior UX Designers and researchers responsible for interface design systems, accessibility, and user acceptance journeys.
+  - Human Resources (HR): Manages employee onboarding, leave policy governance, leave approval/rejection (16-day entitlement: 8 Annual, 5 Sick, 3 Casual), HR support ticket resolution, and approved RAG knowledge base curation.
+  - IT Operations & Workplace Systems: Manages corporate laptops, Enterprise SSO, MFA resets, VPN infrastructure (corp-vpn-primary / corp-vpn-backup), Mail groups, and office networking.
+  - Finance & Payroll Operations: Processes monthly salary runs, tax declarations, and travel/client meal expense reimbursements (10-business-day receipt intake; paid next monthly payroll cycle).
+
+========================================================================
+4. REFERENCE EMPLOYEE AND HR DIRECTORY (SEEDED SYNTHETIC ACCOUNTS)
+========================================================================
+The following directory reflects Acme Enterprise's five reference personnel records in the Employee Support AI Portal (no passwords or confidential credentials are stored here):
+
+Employees:
+  1. Arun Kumar
+     Employee Code: EMP-1042 | Role: Employee
+     Department: Engineering | Title: Software Engineer
+     Office Location: Bengaluru, IN | Joined Date: 2024-03-11
+     Email: arun.kumar@acme-enterprise.demo
+
+  2. Meera Nair
+     Employee Code: EMP-1089 | Role: Employee
+     Department: Product Design | Title: Senior UX Designer
+     Office Location: Mumbai, IN | Joined Date: 2023-07-19
+     Email: meera.nair@acme-enterprise.demo
+
+  3. Rohan Verma
+     Employee Code: EMP-1114 | Role: Employee
+     Department: Engineering | Title: Platform Engineer
+     Office Location: Hyderabad, IN | Joined Date: 2022-11-04
+     Email: rohan.verma@acme-enterprise.demo
+
+Human Resources (HR) Team:
+  4. Priya Sharma
+     Employee Code: HR-0208 | Role: HR
+     Department: Human Resources | Title: HR Executive
+     Office Location: Bengaluru, IN | Joined Date: 2022-05-09
+     Email: priya.sharma@acme-enterprise.demo
+     Primary Responsibilities: Onboarding coordination, benefits & dependent verification, first-line HR ticket triage, leave review.
+
+  5. Vikram Rao
+     Employee Code: HR-0215 | Role: HR
+     Department: Human Resources | Title: HR Operations Lead
+     Office Location: Bengaluru, IN | Joined Date: 2021-08-02
+     Email: vikram.rao@acme-enterprise.demo
+     Primary Responsibilities: HR policy governance, knowledge base approval, SLA escalations, workplace conduct investigations, HR leave/ticket oversight.
+
+========================================================================
+5. APPROVED COMPANY APPLICATIONS AND TOOLS
+========================================================================
+Every employee is provisioned access to core enterprise tools during Week 1 onboarding:
+
+  1. Employee Support AI Portal
+     Purpose: Centralized self-service workspace for grounded company Q&A (with Source Citations), leave balance inspection (16 days total), leave request submission, HR support ticket tracking, and (for HR role) the HR Operations Dashboard and Knowledge Base management.
+     Access: Provisioned via HR onboarding; login using corporate email and password (no self-signup).
+
+  2. Enterprise SSO Portal
+     Purpose: Unified Single Sign-On identity provider governing authentication, mandatory MFA, and corporate VPN access profiles ("corp-vpn-primary" and "corp-vpn-backup").
+     Security: 5 consecutive failed sign-in attempts trigger a 15-minute lockout; MFA errors display ERR_MFA_LOCKED for IT support verification.
+
+  3. Corporate Mail & Calendar
+     Purpose: Official company email communication, calendar invites, and meeting room booking across Bengaluru, Mumbai, and Hyderabad.
+     Access: Activated on Day 1 following Enterprise SSO & MFA setup.
+
+  4. Code & Artifact Repository
+     Purpose: Internal Git source hosting, pull request code reviews, and CI/CD artifact registry for Engineering and Platform teams.
+     Access Prerequisite: Automatically provisioned on Day 2 ONLY after completing mandatory Information Security Awareness training.
+
+  5. Team Chat & Video Conferencing (Acme Meet & Channels)
+     Purpose: Real-time departmental messaging, daily standups, hybrid video calls, and buddy check-ins during core hours (11:00 AM - 4:00 PM IST).
+
+  6. Corporate Cloud Document Drive
+     Purpose: Internal collaborative storage for approved non-sensitive project specifications, sprint notes, and shared team templates. Note: Official approved HR/Company policies read by the AI Assistant are separately uploaded and indexed by HR in the Employee Support AI Portal Knowledge Base.
+
+========================================================================
+6. SOFTWARE ACCESS AND DOCUMENT STORAGE RULES
+========================================================================
+6.1 Requesting Additional Software Licenses
+To obtain specialized software outside your standard onboarding role bundle (for example, design prototyping plugins or database profiling tools):
+  1. Secure written approval/justification from your department manager.
+  2. Raise an HR Support Ticket under the "Onboarding & Access" category (attaching/quoting manager justification), or submit a deployment request via it-desk.acme-enterprise.internal.
+  3. Wait for IT verification before installing software; never install unapproved third-party binaries.
+
+6.2 Document Storage and Confidentiality Rules
+- Approved Knowledge Base (HR Managed Only): Only HR personnel (Priya Sharma, Vikram Rao) upload, inspect, re-index, or delete official PDF, DOCX, TXT, and MD documents in the HR Dashboard Knowledge Base.
+- Team Document Drive: Store active team docs inside department folders; never store employee medical records, salary sheets, or API secrets in shared team folders.
+- Personal Cloud Drives: Uploading corporate code or HR documents to personal drives is strictly forbidden.
+
+========================================================================
+7. HR AND IT SUPPORT CONTACT DIRECTORY (FICTIONAL)
+========================================================================
+Human Resources (HR) Support:
+  - Preferred Tracked Channel: Employee Support AI Portal -> HR Support Tickets (High priority: 4 business hours initial review SLA).
+  - General HR Email: hr-support@acme-enterprise.demo
+  - HR Leads: Priya Sharma (priya.sharma@acme-enterprise.demo), Vikram Rao (vikram.rao@acme-enterprise.demo)
+  - HR Desk Hours: Monday to Friday, 9:30 AM - 6:30 PM IST
+
+IT Support Team (Separate from HR Tickets & AI Agent):
+  - Self-Service Portal: it-desk.acme-enterprise.internal
+  - IT Helpdesk Email: it-helpdesk@acme-enterprise.demo
+  - Internal Telephone Extension: Ext. 4400
+  - IT Support Hours: Monday to Friday, 8:30 AM - 8:00 PM IST (weekend on-call only for Severity-1 outages or lost laptops)
+
+Remember: The AI Assistant answers questions from approved company documents and supports only the 5 authorized HR self-service actions (check balance, submit leave with confirmation, create HR ticket with confirmation, check leave status, check HR ticket status). It cannot create IT tickets or view another employee's private data.
+
+========================================================================
+8. FREQUENTLY ASKED TOOLS & ORGANIZATION QUESTIONS (FAQ)
+========================================================================
+Q1: Where are Acme Enterprise offices located?
+A: Acme Enterprise operates fictional hubs in Bengaluru (Corporate HQ), Mumbai (Product Design & Client Studio), and Hyderabad (Cloud & Infrastructure Hub).
+
+Q2: Who leads HR Operations and who handles day-to-day onboarding coordination?
+A: Vikram Rao (HR-0215, vikram.rao@acme-enterprise.demo) serves as HR Operations Lead, and Priya Sharma (HR-0208, priya.sharma@acme-enterprise.demo) serves as HR Executive coordinating onboarding, benefits, and initial ticket triage.
+
+Q3: What prerequisite is required before an engineer gets access to the Code & Artifact Repository?
+A: Completion of the mandatory Information Security Awareness training module (scheduled for Day 2 of onboarding).
+
+Q4: How do I request specialized software not included in my default onboarding bundle?
+A: Obtain your department manager's justification and raise an HR Support Ticket under "Onboarding & Access" (or log a software request in it-desk.acme-enterprise.internal).

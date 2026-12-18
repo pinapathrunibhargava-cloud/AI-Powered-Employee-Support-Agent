@@ -1,0 +1,160 @@
+ACME ENTERPRISE - HR AND EMPLOYEE LEAVE POLICY
+Document Classification: Approved Fictional Demonstration Policy
+Applies To: All Full-Time Employees and HR Personnel of Acme Enterprise
+Standard Workweek Reference: Monday to Friday, 9:30 AM - 6:30 PM IST
+
+========================================================================
+1. POLICY PURPOSE AND SCOPE
+========================================================================
+This document defines Acme Enterprise's official employee leave entitlements, application procedures, notice periods, medical documentation requirements, and approval controls. All policy details in this file represent fictional demonstration company rules created for Acme Enterprise and aligned with the AI-Powered Employee Support Agent prototype.
+
+Employees must always use the Employee Support AI Portal (either via the Leave & Balances workspace or through the guided AI Assistant) to inspect leave balances, submit leave applications, and track leave decisions. Automated tools inside the Employee Support AI Assistant assist employees with checking balances, staging draft requests for explicit employee confirmation, and retrieving leave request statuses, while final approval or rejection authority rests strictly with Human Resources (HR) personnel.
+
+========================================================================
+2. EMPLOYEE ELIGIBILITY AND LEAVE YEAR
+========================================================================
+2.1 Eligible Employees
+All confirmed and probationary full-time employees listed in the Acme Enterprise corporate directory (Bengaluru Headquarters, Mumbai Design & Client Studio, and Hyderabad Cloud & Infrastructure Hub) are eligible for paid leave benefits under the standard calendar-year policy.
+
+2.2 Leave Calendar Year
+The leave entitlement year runs from January 1 through December 31. Full-time employees receive a standardized annual paid leave entitlement of 16 days distributed across three fixed leave categories.
+
+========================================================================
+3. LEAVE CATEGORIES AND FIXED ENTITLEMENTS (TOTAL: 16 DAYS)
+========================================================================
+Full-time employees at Acme Enterprise receive exactly 16 paid leave days per calendar year:
+
+  1. Annual Leave: 8 days per calendar year
+     Purpose: Planned vacations, extended family travel, rest, and scheduled personal commitments.
+
+  2. Sick Leave: 5 days per calendar year
+     Purpose: Physical or mental illness, medical consultations, diagnostic procedures, and recovery time.
+
+  3. Casual Leave: 3 days per calendar year
+     Purpose: Urgent short-notice personal errands, household emergencies, banking or civic appointments, and family obligations.
+
+Important System Alignment Note:
+These fixed entitlements (8 Annual + 5 Sick + 3 Casual = 16 Total Days) are enforced by the Employee Support AI Portal backend. Employees cannot ask the AI Assistant to award bonus leave days or override category entitlements.
+
+========================================================================
+4. LEAVE BALANCE CALCULATION AND DEDUCTION RULES
+========================================================================
+4.1 Remaining Balance Formula
+Remaining Balance = Category Total Entitlement - Approved Used Days
+
+4.2 When Days Are Deducted (No Deduction on Pending Requests)
+Submitting a leave request creates a record in "Pending" status and does NOT deduct days from your leave balance. Leave days are deducted ONLY after an authorized HR reviewer explicitly changes the request status to "Approved". If a request is "Rejected", zero days are deducted.
+
+4.3 Calendar-Day Duration Calculation
+When submitting a leave application in the Employee Support AI Portal, requested duration is calculated inclusively from Start Date through End Date (inclusive of both endpoints). End Date must never be earlier than Start Date.
+
+4.4 Year-End Carryover and Encashment Policy (Fictional Company Rule)
+As Acme Enterprise demonstration policy, unused Casual Leave (3 days) and Sick Leave (5 days) expire on December 31 each year and are neither carried forward nor encashed. Up to 2 unused Annual Leave days may be carried over into Q1 (until March 31) only with written approval obtained via an HR Support Ticket under Leave & Attendance; note that automatic portal carryover rollover is not implemented in the prototype portal.
+
+========================================================================
+5. ADVANCE NOTICE AND EMERGENCY LEAVE PROCEDURES
+========================================================================
+5.1 Annual Leave Notice Period
+Planned Annual Leave exceeding 2 consecutive days should be submitted at least 5 business days in advance so project managers and team leads can arrange coverage. Requests of 1 or 2 days should be submitted at least 2 business days in advance whenever possible.
+
+5.2 Casual Leave Short-Notice Requests
+Casual Leave may be requested on short notice (same morning or 1 day prior), subject to team coverage and HR review. Employees should notify their reporting manager in Team Chat before or at the start of the shift.
+
+5.3 Emergency Leave Procedure
+If an unforeseen family or medical emergency prevents submitting a leave request beforehand, the employee (or an emergency contact if the employee is incapacitated) should notify their reporting manager and send a brief note to hr-support@acme-enterprise.demo on the same day. Once able, the employee submits the formal leave request in the Employee Support AI Portal referencing the emergency reason so HR can review and record approval.
+
+========================================================================
+6. MEDICAL CERTIFICATE REQUIREMENTS (SICK LEAVE)
+========================================================================
+- Absences of 1 or 2 consecutive business days on Sick Leave do not require a medical certificate unless a recurring pattern is flagged by HR.
+- Sick Leave absences of 3 or more consecutive business days ALWAYS require a supporting medical certificate from a registered medical practitioner.
+- Employees must share or reference their supporting medical documentation by raising an HR Support Ticket under the "Leave & Attendance" category (or emailing hr-support@acme-enterprise.demo with their leave request ID).
+
+========================================================================
+7. LEAVE APPLICATION PROCEDURES (PORTAL AND AI ASSISTANT)
+========================================================================
+Employees have two authorized ways to apply for leave:
+
+Method A - Leave & Balances Workspace (Manual Form)
+  1. Sign in to the Employee Support AI Portal with your corporate email and password.
+  2. Open "Leave & Balances" from the sidebar navigation.
+  3. Inspect your remaining Annual, Sick, and Casual Leave balances.
+  4. Select Leave Type, Start Date, End Date, and enter a clear Reason (minimum 3 characters; placeholder entries such as "TBD" or "N/A" are rejected).
+  5. Click "Submit Leave Request". The application enters "Pending" status immediately.
+
+Method B - Guided AI Assistant (Explicit Confirmation Required)
+  1. Open the "AI Assistant" workspace and state your leave request (for example: "Apply for 1 day of Casual Leave on 2027-05-10 for family errands").
+  2. If any required field (leave type, start date, end date, reason) is missing, the AI Assistant asks follow-up clarification questions.
+  3. Once all fields are valid, the AI Agent stages a Pending Confirmation Card displaying the Leave Type, Start Date, End Date, Duration, and Reason. Nothing is submitted yet.
+  4. Review the confirmation card carefully. Click "Confirm & Submit" to create the Pending request, or click "Cancel" to discard the draft with zero database changes.
+  5. Confirmation drafts expire automatically after 15 minutes if neither confirmed nor cancelled.
+
+========================================================================
+8. LEAVE APPROVAL, REJECTION, AND HR AUTHORITY
+========================================================================
+8.1 Human-Supervised Governance
+Only authorized HR personnel (such as Priya Sharma, HR Executive, or Vikram Rao, HR Operations Lead) can approve or reject leave requests via the HR Dashboard. The AI Assistant and AI Agent strictly CANNOT approve leave, reject leave, or modify leave balances.
+
+8.2 Review SLA
+Standard leave requests receive an HR review decision within 2 business days of submission.
+
+8.3 Rejection Remarks
+If HR rejects a leave request (for example, due to insufficient category balance or critical sprint/release freeze coverage), HR must record clear rejection remarks explaining the decision. The employee's balance remains untouched.
+
+========================================================================
+9. STATUS TRACKING AND LEAVE CANCELLATION
+========================================================================
+9.1 Checking Leave Request Status
+Employees can track only their own leave requests ("Pending", "Approved", or "Rejected") and HR decision notes in "Leave & Balances" or by asking the AI Assistant ("Check the status of my leave requests"). Employees are strictly blocked from viewing another employee's leave records.
+
+9.2 Cancelling a Draft vs. a Submitted Request
+- Before Confirming (Agent Draft): Click "Cancel" on the confirmation card; no leave request is recorded.
+- After Submission (Pending or Approved Request): Employees cannot edit or delete submitted leave records directly in the portal. To withdraw or change dates on a submitted leave request, create an HR Support Ticket under "Leave & Attendance" referencing the exact Request ID (e.g., LR-2026-041) at least 1 business day prior to the leave start date.
+
+========================================================================
+10. PUBLIC HOLIDAYS, WEEKLY OFFS, AND UNPAID LEAVE
+========================================================================
+10.1 Weekly Offs and Working Schedule
+Acme Enterprise operates Monday through Friday (9:30 AM - 6:30 PM IST, 40 hours per week). Saturdays and Sundays are regular weekly offs.
+
+10.2 Public Holidays
+Acme Enterprise observes 10 scheduled company public holidays per calendar year (regional hub calendars for Bengaluru, Mumbai, and Hyderabad are published each December by HR). When planning extended Annual Leave spanning a scheduled public holiday, coordinate with HR if date adjustments are needed since the portal counts inclusive days between Start Date and End Date.
+
+10.3 Leave During Probation
+During the initial 90-day onboarding probation period, new hires may use Sick Leave and Casual Leave for genuine urgent needs. Planned multi-day Annual Leave during probation requires prior reporting-manager endorsement before HR review.
+
+10.4 Unpaid Leave (Loss of Pay)
+If an employee has exhausted their applicable paid leave balance (8 Annual, 5 Sick, or 3 Casual days) and faces an unavoidable absence, paid leave requests exceeding remaining balance are blocked by the system. The employee must submit an HR Support Ticket under "Leave & Attendance" explaining the situation so HR and Payroll can evaluate unpaid leave approval manually.
+
+========================================================================
+11. EMPLOYEE AND HR RESPONSIBILITIES
+========================================================================
+Employee Responsibilities:
+- Verify remaining leave balance before planning travel or time off.
+- Submit accurate start/end dates and genuine reasons.
+- Provide advance notice (5 business days for Annual Leave > 2 days) and medical certificates (Sick Leave >= 3 consecutive business days).
+- Review AI confirmation cards carefully before clicking "Confirm & Submit".
+
+HR Responsibilities:
+- Review Pending leave requests within 2 business days.
+- Verify balance sufficiency and business coverage before approving.
+- Provide transparent decision notes, especially for rejections.
+- Maintain confidentiality of employee medical or personal reasons.
+
+========================================================================
+12. FREQUENTLY ASKED EMPLOYEE QUESTIONS (FAQ)
+========================================================================
+Q1: What is my total paid leave entitlement per year?
+A: Full-time employees receive 16 paid leave days per calendar year: 8 Annual Leave days, 5 Sick Leave days, and 3 Casual Leave days.
+
+Q2: Are my leave days deducted immediately when I submit a request?
+A: No. Newly submitted requests remain in "Pending" status and do not reduce your balance until HR approves the request.
+
+Q3: Can the AI Assistant approve my urgent Casual Leave right away?
+A: No. The AI Assistant can check your balance, prepare a leave request draft, wait for your confirmation, and check your request status, but only HR personnel can approve or reject leave requests.
+
+Q4: I accidentally selected the wrong dates after submitting a request. How do I cancel?
+A: Because submitted leave requests cannot be edited directly by employees, raise an HR Support Ticket under "Leave & Attendance" with your Leave Request ID (e.g., LR-2026-041) asking HR to review or cancel it.
+
+Q5: When do I need a doctor's certificate?
+A: Any Sick Leave absence of 3 or more consecutive business days requires a supporting medical certificate shared via an HR Support Ticket under "Leave & Attendance".

@@ -1,0 +1,433 @@
+name: CI — Automated Testing and Quality Gates
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-tests:
+    name: Backend Pytest & Coverage (Offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: test
+      DATABASE_URL: sqlite:///./test_backend.db
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: application/backend/requirements.txt
+
+      - name: Install backend dependencies (CPU PyTorch + pytest-cov)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r application/backend/requirements.txt pytest-cov
+
+      - name: Prepare report output directory
+        run: mkdir -p qa-automation/test-results
+
+      - name: Run backend pytest suite with JUnit XML & coverage
+        id: pytest
+        working-directory: application/backend
+        shell: bash
+        run: |
+          set -o pipefail
+          pytest -v \
+            --junitxml=../../qa-automation/test-results/backend-junit.xml \
+            --cov=. \
+            --cov-report=xml:../../qa-automation/test-results/backend-coverage.xml \
+            --cov-report=term-missing \
+            2>&1 | tee ../../qa-automation/test-results/backend-pytest.log
+
+      - name: Record backend status
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-automation/test-results
+          echo "BACKEND_STATUS=${{ steps.pytest.outcome }}" > qa-automation/test-results/backend-status.env
+
+      - name: Upload backend test & coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: |
+            qa-automation/test-results/backend-junit.xml
+            qa-automation/test-results/backend-coverage.xml
+            qa-automation/test-results/backend-pytest.log
+            qa-automation/test-results/backend-status.env
+          if-no-files-found: warn
+          retention-days: 30
+
+  frontend-checks:
+    name: Frontend Vitest, ESLint & Vite Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: application/frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        id: install
+        working-directory: application/frontend
+        run: npm ci
+
+      - name: Prepare report output directory
+        run: mkdir -p qa-automation/test-results
+
+      - name: Run Vitest suite with JUnit & JSON reporters
+        id: vitest
+        if: steps.install.outcome == 'success' && !cancelled()
+        continue-on-error: true
+        working-directory: application/frontend
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test -- \
+            --reporter=default \
+            --reporter=junit \
+            --reporter=json \
+            --outputFile.junit=../../qa-automation/test-results/frontend-junit.xml \
+            --outputFile.json=../../qa-automation/test-results/frontend-results.json \
+            2>&1 | tee ../../qa-automation/test-results/frontend-test.log
+
+      - name: Run ESLint check
+        id: lint
+        if: steps.install.outcome == 'success' && !cancelled()
+        continue-on-error: true
+        working-directory: application/frontend
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run lint 2>&1 | tee ../../qa-automation/test-results/frontend-lint.log
+
+      - name: Run TypeScript & Vite production build
+        id: build
+        if: steps.install.outcome == 'success' && !cancelled()
+        continue-on-error: true
+        working-directory: application/frontend
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee ../../qa-automation/test-results/frontend-build.log
+
+      - name: Record frontend check statuses
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-automation/test-results
+          {
+            echo "FRONTEND_TEST_STATUS=${{ steps.vitest.outcome }}"
+            echo "FRONTEND_LINT_STATUS=${{ steps.lint.outcome }}"
+            echo "FRONTEND_BUILD_STATUS=${{ steps.build.outcome }}"
+          } > qa-automation/test-results/frontend-status.env
+
+      - name: Upload frontend test & build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-test-reports
+          path: |
+            qa-automation/test-results/frontend-junit.xml
+            qa-automation/test-results/frontend-results.json
+            qa-automation/test-results/frontend-test.log
+            qa-automation/test-results/frontend-lint.log
+            qa-automation/test-results/frontend-build.log
+            qa-automation/test-results/frontend-status.env
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Enforce frontend quality gates
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.install.outcome }}" != "success" ] || \
+             [ "${{ steps.vitest.outcome }}" != "success" ] || \
+             [ "${{ steps.lint.outcome }}" != "success" ] || \
+             [ "${{ steps.build.outcome }}" != "success" ]; then
+            echo "One or more frontend quality gates failed (install=${{ steps.install.outcome }}, vitest=${{ steps.vitest.outcome }}, lint=${{ steps.lint.outcome }}, build=${{ steps.build.outcome }})."
+            exit 1
+          fi
+
+  docker-config-validation:
+    name: Docker Compose Config & Build Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare report output directory
+        run: mkdir -p qa-automation/test-results
+
+      - name: Validate Docker Compose syntax (no containers started)
+        id: compose
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose -f docker-compose.yml config --quiet 2>&1 | tee qa-automation/test-results/docker-compose-validate.log
+          echo "Docker Compose configuration validated cleanly (quiet mode; zero containers started)." >> qa-automation/test-results/docker-compose-validate.log
+
+      - name: Validate Docker image builds on pull requests (build-only)
+        id: compose_build
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose -f docker-compose.yml build 2>&1 | tee -a qa-automation/test-results/docker-compose-validate.log
+
+      - name: Record Docker config status
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-automation/test-results
+          {
+            echo "DOCKER_CONFIG_STATUS=${{ steps.compose.outcome }}"
+            echo "DOCKER_BUILD_STATUS=${{ steps.compose_build.outcome }}"
+          } > qa-automation/test-results/docker-status.env
+
+      - name: Upload Docker configuration validation artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-config-reports
+          path: |
+            qa-automation/test-results/docker-compose-validate.log
+            qa-automation/test-results/docker-status.env
+          if-no-files-found: warn
+          retention-days: 30
+
+  qa-offline-tests:
+    name: Offline QA Evaluation & Red-Team Suites (API, RAG, Agent, Security)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: test
+      DATABASE_URL: sqlite:///./test_qa_offline.db
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: application/backend/requirements.txt
+
+      - name: Install backend dependencies (CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r application/backend/requirements.txt
+
+      - name: Prepare report output directory
+        run: mkdir -p qa-automation/test-results
+
+      - name: Run offline QA API, RAG, Agent & Security pytest suites (no Groq API calls)
+        id: qa_pytest
+        working-directory: application/backend
+        shell: bash
+        run: |
+          set -o pipefail
+          pytest -v \
+            ../../qa-automation/tests/api/test_api_contracts_offline.py \
+            ../../qa-automation/tests/rag \
+            ../../qa-automation/tests/agent \
+            ../../qa-automation/tests/security \
+            --junitxml=../../qa-automation/test-results/qa-offline-junit.xml \
+            2>&1 | tee ../../qa-automation/test-results/qa-offline-pytest.log
+
+      - name: Record offline QA status
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-automation/test-results
+          echo "QA_OFFLINE_STATUS=${{ steps.qa_pytest.outcome }}" > qa-automation/test-results/qa-offline-status.env
+
+      - name: Upload offline QA test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-offline-test-reports
+          path: |
+            qa-automation/test-results/qa-offline-junit.xml
+            qa-automation/test-results/qa-offline-pytest.log
+            qa-automation/test-results/qa-offline-status.env
+          if-no-files-found: warn
+          retention-days: 30
+
+  playwright-ui-e2e:
+    name: Playwright UI & E2E Suite (Isolated SQLite + Vite)
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.base_ref == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: test
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: |
+            application/backend/requirements.txt
+            qa-automation/requirements-ui.txt
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: application/frontend/package-lock.json
+
+      - name: Install backend + Playwright UI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r application/backend/requirements.txt -r qa-automation/requirements-ui.txt
+          playwright install chromium --with-deps
+
+      - name: Install frontend dependencies
+        working-directory: application/frontend
+        run: npm ci
+
+      - name: Prepare report output directory
+        run: mkdir -p qa-automation/test-results
+
+      - name: Run isolated Playwright UI & E2E suite (no Groq API or MySQL required)
+        id: playwright_pytest
+        shell: bash
+        run: |
+          set -o pipefail
+          pytest qa-automation/tests/ui -v \
+            --junitxml=qa-automation/test-results/playwright-junit.xml \
+            --html=qa-automation/test-results/playwright-report.html \
+            --self-contained-html \
+            2>&1 | tee qa-automation/test-results/playwright-pytest.log
+
+      - name: Record Playwright UI status
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-automation/test-results
+          echo "PLAYWRIGHT_UI_STATUS=${{ steps.playwright_pytest.outcome }}" > qa-automation/test-results/playwright-status.env
+
+      - name: Upload Playwright UI reports & failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-ui-reports
+          path: |
+            qa-automation/test-results/playwright-junit.xml
+            qa-automation/test-results/playwright-report.html
+            qa-automation/test-results/playwright-pytest.log
+            qa-automation/test-results/playwright-status.env
+            qa-automation/test-results/ui-artifacts
+          if-no-files-found: warn
+          retention-days: 30
+
+  ci-summary:
+    name: CI Quality Gate Summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs:
+      - backend-tests
+      - frontend-checks
+      - docker-config-validation
+      - qa-offline-tests
+      - playwright-ui-e2e
+    if: always()
+
+    steps:
+      - name: Download CI artifacts for summary
+        uses: actions/download-artifact@v4
+        with:
+          path: qa-automation/test-results
+          merge-multiple: true
+
+      - name: Generate GitHub Actions Step Summary
+        shell: bash
+        run: |
+          BACKEND_STATUS="${{ needs.backend-tests.result }}"
+          FRONTEND_JOB_STATUS="${{ needs.frontend-checks.result }}"
+          DOCKER_STATUS="${{ needs.docker-config-validation.result }}"
+          QA_OFFLINE_STATUS="${{ needs.qa-offline-tests.result }}"
+          PLAYWRIGHT_JOB_STATUS="${{ needs.playwright-ui-e2e.result }}"
+
+          FRONTEND_TEST_STATUS="unknown"
+          FRONTEND_LINT_STATUS="unknown"
+          FRONTEND_BUILD_STATUS="unknown"
+          if [ -f qa-automation/test-results/frontend-status.env ]; then
+            while IFS='=' read -r k v; do
+              case "$k" in
+                FRONTEND_TEST_STATUS) FRONTEND_TEST_STATUS="$v" ;;
+                FRONTEND_LINT_STATUS) FRONTEND_LINT_STATUS="$v" ;;
+                FRONTEND_BUILD_STATUS) FRONTEND_BUILD_STATUS="$v" ;;
+              esac
+            done < qa-automation/test-results/frontend-status.env
+          fi
+
+          OVERALL_STATUS="PASS"
+          if [ "$BACKEND_STATUS" != "success" ] || [ "$FRONTEND_JOB_STATUS" != "success" ] || [ "$DOCKER_STATUS" != "success" ] || [ "$QA_OFFLINE_STATUS" != "success" ]; then
+            OVERALL_STATUS="FAIL"
+          fi
+          if { [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event_name }}" = "pull_request" ]; } && [ "$PLAYWRIGHT_JOB_STATUS" != "success" ]; then
+            OVERALL_STATUS="FAIL"
+          fi
+
+          {
+            echo "## AI-Powered Employee Support Agent — CI Execution Summary"
+            echo ""
+            echo "| Check | Status | Report Artifact |"
+            echo "|---|---|---|"
+            echo "| **Backend Pytest & Coverage** | \`${BACKEND_STATUS}\` | \`backend-junit.xml\`, \`backend-coverage.xml\` |"
+            echo "| **Frontend Vitest Suite** | \`${FRONTEND_TEST_STATUS}\` | \`frontend-junit.xml\`, \`frontend-results.json\` |"
+            echo "| **Frontend ESLint** | \`${FRONTEND_LINT_STATUS}\` | \`frontend-lint.log\` |"
+            echo "| **Frontend Vite Build** | \`${FRONTEND_BUILD_STATUS}\` | \`frontend-build.log\` |"
+            echo "| **Docker Compose Validation** | \`${DOCKER_STATUS}\` | \`docker-compose-validate.log\` |"
+            echo "| **Offline QA Automation Suites** | \`${QA_OFFLINE_STATUS}\` | \`qa-offline-junit.xml\`, \`qa-offline-pytest.log\` (API offline, RAG evaluator, Agent, Red-Team) |"
+            echo "| **Playwright UI E2E (Isolated)** | \`${PLAYWRIGHT_JOB_STATUS}\` | \`playwright-junit.xml\`, \`playwright-report.html\` (runs on \`pull_request\` & \`workflow_dispatch\`) |"
+            echo ""
+            echo "**Overall Pipeline Status:** \`${OVERALL_STATUS}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$OVERALL_STATUS" != "PASS" ]; then
+            exit 1
+          fi

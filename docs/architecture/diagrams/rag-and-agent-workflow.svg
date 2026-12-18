@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="920" viewBox="0 0 1520 920">
+  <defs>
+    <style>
+      .title { font: 700 20px "Inter", "Segoe UI", Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 12px "Inter", "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .box-title { font: 700 12.5px "Inter", "Segoe UI", Arial, sans-serif; }
+      .box-line { font: 400 11px "Inter", "Segoe UI", Arial, sans-serif; }
+      .badge { font: 700 10px "Inter", "Segoe UI", Arial, sans-serif; }
+      .edge-label { font: 600 10.5px "Inter", "Segoe UI", Arial, sans-serif; }
+    </style>
+    <marker id="arrow-0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+    <marker id="arrow-1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/></marker>
+    <marker id="arrow-2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/></marker>
+    <marker id="arrow-3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3730A3"/></marker>
+    <marker id="arrow-4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/></marker>
+    <marker id="arrow-5" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1520" height="920" fill="#FFFFFF"/>
+  <text x="28" y="34" class="title">AI-Powered Employee Support Agent — Combined RAG &amp; Controlled Agent Workflow</text>
+  <text x="28" y="54" class="subtitle">Knowledge ingestion, grounded RAG retrieval, five-tool Agent orchestration, HMAC-SHA256 confirmation security &amp; MySQL persistence</text>
+  <rect x="24" y="74" width="1472" height="175" rx="10" ry="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="38" y="96" class="box-title" fill="#0F172A">A. Knowledge Ingestion &amp; Vector Indexing Workflow (HR Personnel Only)</text>
+  <rect x="1403" y="82" width="81" height="18" rx="9" fill="#E2E8F0"/>
+  <text x="1444" y="94" text-anchor="middle" class="badge" fill="#1E293B">require_hr</text>
+  <rect x="24" y="268" width="1472" height="185" rx="10" ry="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="38" y="290" class="box-title" fill="#0F172A">B. Employee RAG Question-Answering Flow (Grounded Retrieval &amp; Citations)</text>
+  <rect x="1364" y="276" width="120" height="18" rx="9" fill="#DBEAFE"/>
+  <text x="1424" y="288" text-anchor="middle" class="badge" fill="#1E40AF">require_employee</text>
+  <rect x="24" y="472" width="1472" height="422" rx="10" ry="10" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="38" y="494" class="box-title" fill="#0F172A">C. Controlled AI Agent Orchestration, Five Permitted Tools &amp; Confirmation Security</text>
+  <rect x="1280" y="480" width="204" height="18" rx="9" fill="#FFE4E6"/>
+  <text x="1382" y="492" text-anchor="middle" class="badge" fill="#9F1239">No Direct LLM-to-MySQL Access</text>
+  <rect x="44" y="118" width="220" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="154" y="155" text-anchor="middle" class="box-title" fill="#0F172A">1. HR Document Upload</text>
+  <text x="154" y="171" text-anchor="middle" class="box-line" fill="#334155">POST /hr/knowledge-base/documents</text>
+  <text x="154" y="186" text-anchor="middle" class="box-line" fill="#334155">.pdf, .docx, .txt, .md (&lt;=15 MB)</text>
+  <text x="154" y="201" text-anchor="middle" class="box-line" fill="#334155">Path traversal &amp; size validation</text>
+  <rect x="310" y="118" width="240" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="430" y="155" text-anchor="middle" class="box-title" fill="#0F172A">2. Storage &amp; Text Extraction</text>
+  <text x="430" y="171" text-anchor="middle" class="box-line" fill="#334155">Save original to /app/data</text>
+  <text x="430" y="186" text-anchor="middle" class="box-line" fill="#334155">Extract text (pypdf / python-docx)</text>
+  <text x="430" y="201" text-anchor="middle" class="box-line" fill="#334155">Whitespace normalization</text>
+  <rect x="596" y="118" width="260" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.6"/>
+  <text x="726" y="155" text-anchor="middle" class="box-title" fill="#0F172A">3. Deterministic Chunking &amp; MySQL</text>
+  <text x="726" y="171" text-anchor="middle" class="box-line" fill="#334155">1,000-char chunks, 150 overlap</text>
+  <text x="726" y="186" text-anchor="middle" class="box-line" fill="#334155">Persist knowledge_documents &amp;</text>
+  <text x="726" y="201" text-anchor="middle" class="box-line" fill="#334155">document_chunks in MySQL</text>
+  <rect x="902" y="118" width="265" height="110" rx="10" ry="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="1034" y="155" text-anchor="middle" class="box-title" fill="#0F172A">4. Local CPU Embedding</text>
+  <text x="1034" y="171" text-anchor="middle" class="box-line" fill="#334155">sentence-transformers/</text>
+  <text x="1034" y="186" text-anchor="middle" class="box-line" fill="#334155">all-MiniLM-L6-v2 (384-d)</text>
+  <text x="1034" y="201" text-anchor="middle" class="box-line" fill="#334155">L2-normalized vectors</text>
+  <rect x="1213" y="118" width="263" height="110" rx="10" ry="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="1344" y="155" text-anchor="middle" class="box-title" fill="#0F172A">5. ChromaDB Vector Indexing</text>
+  <text x="1344" y="171" text-anchor="middle" class="box-line" fill="#334155">Collection: employee_support_knowledge</text>
+  <text x="1344" y="186" text-anchor="middle" class="box-line" fill="#334155">Cosine HNSW, deterministic IDs:</text>
+  <text x="1344" y="201" text-anchor="middle" class="box-line" fill="#334155">{document_id}::chunk_{idx}</text>
+  <rect x="44" y="312" width="230" height="118" rx="10" ry="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="159" y="353" text-anchor="middle" class="box-title" fill="#0F172A">1. Employee Question</text>
+  <text x="159" y="369" text-anchor="middle" class="box-line" fill="#334155">POST /api/v1/assistant/chat</text>
+  <text x="159" y="384" text-anchor="middle" class="box-line" fill="#334155">JWT authenticated employee</text>
+  <text x="159" y="399" text-anchor="middle" class="box-line" fill="#334155">Load/create conversation (0005)</text>
+  <rect x="320" y="312" width="275" height="118" rx="10" ry="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="458" y="353" text-anchor="middle" class="box-title" fill="#0F172A">2. Cosine Similarity Retrieval</text>
+  <text x="458" y="369" text-anchor="middle" class="box-line" fill="#334155">Embed query (all-MiniLM-L6-v2)</text>
+  <text x="458" y="384" text-anchor="middle" class="box-line" fill="#334155">ChromaDB top_k=5, threshold &gt;=0.35</text>
+  <text x="458" y="399" text-anchor="middle" class="box-line" fill="#334155">Max 2 primary chunks/doc, &lt;=8000 chars</text>
+  <rect x="640" y="312" width="255" height="118" rx="10" ry="10" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="768" y="353" text-anchor="middle" class="box-title" fill="#0F172A">3. Unavailable Info Fallback</text>
+  <text x="768" y="369" text-anchor="middle" class="box-line" fill="#334155">If empty_knowledge_base or</text>
+  <text x="768" y="384" text-anchor="middle" class="box-line" fill="#334155">no_relevant_information:</text>
+  <text x="768" y="399" text-anchor="middle" class="box-line" fill="#334155">Return safe fallback (no fabrication)</text>
+  <rect x="940" y="312" width="265" height="118" rx="10" ry="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="1072" y="353" text-anchor="middle" class="box-title" fill="#0F172A">4. Grounded Groq Generation</text>
+  <text x="1072" y="369" text-anchor="middle" class="box-line" fill="#334155">Wrap chunks in &lt;&lt;&lt;UNTRUSTED_</text>
+  <text x="1072" y="384" text-anchor="middle" class="box-line" fill="#334155">DOCUMENT_CONTENT&gt;&gt;&gt; delimiters</text>
+  <text x="1072" y="399" text-anchor="middle" class="box-line" fill="#334155">Groq openai/gpt-oss-120b (temp=0.2)</text>
+  <rect x="1250" y="312" width="226" height="118" rx="10" ry="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="1363" y="353" text-anchor="middle" class="box-title" fill="#0F172A">5. Cited Response &amp; Persist</text>
+  <text x="1363" y="369" text-anchor="middle" class="box-line" fill="#334155">Deduplicated Source References</text>
+  <text x="1363" y="384" text-anchor="middle" class="box-line" fill="#334155">(collapsed by default in UI)</text>
+  <text x="1363" y="399" text-anchor="middle" class="box-line" fill="#334155">Persist in assistant_messages</text>
+  <rect x="44" y="520" width="225" height="130" rx="10" ry="10" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.6"/>
+  <text x="156" y="560" text-anchor="middle" class="box-title" fill="#0F172A">1. Agent Turn &amp; History</text>
+  <text x="156" y="576" text-anchor="middle" class="box-line" fill="#334155">agent_service.run_assistant_turn</text>
+  <text x="156" y="590" text-anchor="middle" class="box-line" fill="#334155">Inject RAG [SOURCE] + UTC date</text>
+  <text x="156" y="606" text-anchor="middle" class="box-line" fill="#334155">Sanitized history (&lt;=8 turns, &lt;=1500 ch)</text>
+  <text x="156" y="620" text-anchor="middle" class="box-line" fill="#334155">Groq parallel_tool_calls=False, max 3</text>
+  <rect x="305" y="520" width="245" height="130" rx="10" ry="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="428" y="560" text-anchor="middle" class="box-title" fill="#0F172A">2. Tool Selection &amp; Validation</text>
+  <text x="428" y="576" text-anchor="middle" class="box-line" fill="#334155">Closed allowlist (5 tools only)</text>
+  <text x="428" y="590" text-anchor="middle" class="box-line" fill="#334155">Pydantic extra=&quot;forbid&quot; schema check</text>
+  <text x="428" y="606" text-anchor="middle" class="box-line" fill="#334155">Reject model-supplied employee_id</text>
+  <text x="428" y="620" text-anchor="middle" class="box-line" fill="#334155">Identity strictly from JWT</text>
+  <rect x="595" y="515" width="420" height="145" rx="10" ry="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <rect x="752" y="544" width="107" height="16" rx="8" fill="#D1FAE5"/>
+  <text x="805" y="554" text-anchor="middle" class="badge" fill="#065F46">READ_ONLY_TOOLS</text>
+  <text x="805" y="572" text-anchor="middle" class="box-title" fill="#0F172A">D1. Read-Only Tools (Immediate Execution)</text>
+  <text x="805" y="588" text-anchor="middle" class="box-line" fill="#334155">1. check_leave_balance (0 args, 16-day entitlements)</text>
+  <text x="805" y="602" text-anchor="middle" class="box-line" fill="#334155">2. get_leave_request_status (own requests only)</text>
+  <text x="805" y="618" text-anchor="middle" class="box-line" fill="#334155">3. get_hr_ticket_status (own HR tickets only)</text>
+  <text x="805" y="632" text-anchor="middle" class="box-line" fill="#334155">Ownership enforced via employee/leave/ticket services</text>
+  <rect x="1070" y="525" width="406" height="125" rx="10" ry="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+  <text x="1273" y="570" text-anchor="middle" class="box-title" fill="#0F172A">Read-Only Tool Result Receipt</text>
+  <text x="1273" y="586" text-anchor="middle" class="box-line" fill="#334155">Backend queries MySQL on behalf of current_user.id</text>
+  <text x="1273" y="600" text-anchor="middle" class="box-line" fill="#334155">Groq summarizes structured result -&gt; Assistant UI</text>
+  <text x="1273" y="616" text-anchor="middle" class="box-line" fill="#334155">Persisted in assistant_messages (metadata_json)</text>
+  <rect x="44" y="690" width="390" height="175" rx="10" ry="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="198" y="734" width="82" height="16" rx="8" fill="#FEF3C7"/>
+  <text x="239" y="744" text-anchor="middle" class="badge" fill="#92400E">WRITE_TOOLS</text>
+  <text x="239" y="762" text-anchor="middle" class="box-title" fill="#0F172A">D2. Write Tools (Confirmation Required)</text>
+  <text x="239" y="778" text-anchor="middle" class="box-line" fill="#334155">4. submit_leave_request (type, dates, reason)</text>
+  <text x="239" y="792" text-anchor="middle" class="box-line" fill="#334155">5. create_hr_support_ticket (HR categories only)</text>
+  <text x="239" y="808" text-anchor="middle" class="box-line" fill="#334155">Dry-run business-rule validation first (no DB write)</text>
+  <text x="239" y="822" text-anchor="middle" class="box-line" fill="#334155">Prohibited: HR approve/reject, ticket resolve, SQL</text>
+  <rect x="475" y="690" width="330" height="175" rx="10" ry="10" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+  <rect x="580" y="734" width="119" height="16" rx="8" fill="#FFE4E6"/>
+  <text x="640" y="744" text-anchor="middle" class="badge" fill="#9F1239">Security Controls</text>
+  <text x="640" y="762" text-anchor="middle" class="box-title" fill="#0F172A">E. Pending Action &amp; Confirmation Security</text>
+  <text x="640" y="778" text-anchor="middle" class="box-line" fill="#334155">Persist PendingAgentAction in MySQL</text>
+  <text x="640" y="792" text-anchor="middle" class="box-line" fill="#334155">HMAC-SHA256 payload integrity signature</text>
+  <text x="640" y="808" text-anchor="middle" class="box-line" fill="#334155">15-minute UTC TTL expiry (UtcDatetime)</text>
+  <text x="640" y="822" text-anchor="middle" class="box-line" fill="#334155">Atomic Pending -&gt; Confirmed (replay guard)</text>
+  <rect x="845" y="690" width="290" height="175" rx="10" ry="10" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.6"/>
+  <text x="990" y="752" text-anchor="middle" class="box-title" fill="#0F172A">Employee Explicit Confirmation</text>
+  <text x="990" y="768" text-anchor="middle" class="box-line" fill="#334155">UI displays Confirmation Draft Card</text>
+  <text x="990" y="783" text-anchor="middle" class="box-line" fill="#334155">Confirm -&gt; POST /assistant/confirm</text>
+  <text x="990" y="798" text-anchor="middle" class="box-line" fill="#334155">Cancel -&gt; POST /actions/{id}/cancel</text>
+  <text x="990" y="813" text-anchor="middle" class="box-line" fill="#334155">Ownership + HMAC + TTL verified</text>
+  <rect x="1175" y="690" width="301" height="175" rx="10" ry="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+  <text x="1326" y="752" text-anchor="middle" class="box-title" fill="#0F172A">Atomic Execution &amp; Receipt</text>
+  <text x="1326" y="768" text-anchor="middle" class="box-line" fill="#334155">Execute via leave_service / ticket_service</text>
+  <text x="1326" y="783" text-anchor="middle" class="box-line" fill="#334155">Commit single LR-... or TKT-... record</text>
+  <text x="1326" y="798" text-anchor="middle" class="box-line" fill="#334155">Persist confirmation receipt in</text>
+  <text x="1326" y="813" text-anchor="middle" class="box-line" fill="#334155">assistant_messages &amp; return to UI</text>
+  <polyline points="264,173 310,173" fill="none" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arrow-2)"/>
+  <polyline points="550,173 596,173" fill="none" stroke="#1E3A5F" stroke-width="1.7" marker-end="url(#arrow-1)"/>
+  <polyline points="856,173 902,173" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-0)"/>
+  <rect x="856" y="151" width="47" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="879" y="162" text-anchor="middle" class="edge-label" fill="#059669">Chunks</text>
+  <polyline points="1167,173 1213,173" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-0)"/>
+  <rect x="1164" y="151" width="53" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="1190" y="162" text-anchor="middle" class="edge-label" fill="#059669">Vectors</text>
+  <polyline points="274,371 320,371" fill="none" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arrow-2)"/>
+  <polyline points="595,371 640,371" fill="none" stroke="#BE123C" stroke-width="1.7" marker-end="url(#arrow-4)" stroke-dasharray="5,4"/>
+  <rect x="588" y="347" width="59" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="617" y="358" text-anchor="middle" class="edge-label" fill="#BE123C">No Match</text>
+  <polyline points="457,312 457,290 1072,290 1072,312" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-0)"/>
+  <rect x="711" y="271" width="108" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="765" y="282" text-anchor="middle" class="edge-label" fill="#059669">Grounded Context</text>
+  <polyline points="1205,371 1250,371" fill="none" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arrow-2)"/>
+  <rect x="1204" y="347" width="47" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="1227" y="358" text-anchor="middle" class="edge-label" fill="#2563EB">Answer</text>
+  <polyline points="269,585 305,585" fill="none" stroke="#D97706" stroke-width="1.7" marker-end="url(#arrow-5)"/>
+  <rect x="255" y="561" width="65" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="287" y="572" text-anchor="middle" class="edge-label" fill="#D97706">Tool Call</text>
+  <polyline points="550,585 595,585" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-0)"/>
+  <rect x="540" y="561" width="65" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="572" y="572" text-anchor="middle" class="edge-label" fill="#059669">Read-Only</text>
+  <polyline points="1015,585 1070,585" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-0)"/>
+  <polyline points="427,650 427,672 239,672 239,690" fill="none" stroke="#D97706" stroke-width="1.7" marker-end="url(#arrow-5)"/>
+  <rect x="294" y="654" width="71" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="330" y="665" text-anchor="middle" class="edge-label" fill="#D97706">Write Tool</text>
+  <polyline points="434,777 475,777" fill="none" stroke="#BE123C" stroke-width="1.7" marker-end="url(#arrow-4)"/>
+  <rect x="415" y="753" width="77" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="454" y="764" text-anchor="middle" class="edge-label" fill="#BE123C">Stage Draft</text>
+  <polyline points="805,777 845,777" fill="none" stroke="#3730A3" stroke-width="1.7" marker-end="url(#arrow-3)"/>
+  <rect x="790" y="753" width="71" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="825" y="764" text-anchor="middle" class="edge-label" fill="#3730A3">Draft Card</text>
+  <polyline points="1135,777 1175,777" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-0)"/>
+  <rect x="1126" y="753" width="59" height="15" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="1155" y="764" text-anchor="middle" class="edge-label" fill="#059669">Verified</text>
+</svg>

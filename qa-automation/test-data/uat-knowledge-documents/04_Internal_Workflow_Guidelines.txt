@@ -1,0 +1,133 @@
+ACME ENTERPRISE - INTERNAL WORKFLOW GUIDELINES
+Document Classification: Approved Fictional Operations SOP
+Applies To: All Acme Enterprise Employees and Human Resources Personnel
+HR Operations Hours: Monday to Friday, 9:30 AM - 6:30 PM IST
+
+========================================================================
+1. OVERVIEW OF EMPLOYEE SELF-SERVICE VS. HR AUTHORITY
+========================================================================
+Acme Enterprise standardizes leave management, HR support tickets, expense reimbursements, and employee record updates through clear operational workflows in the Employee Support AI Portal.
+
+Role Authority Separation:
+- Employees can: inspect their own leave balances, submit leave requests, create HR support tickets, view their own request/ticket statuses and HR comments, and query approved company knowledge via the AI Assistant.
+- HR Personnel (Priya Sharma, HR Executive; Vikram Rao, HR Operations Lead) can: review, approve, or reject leave requests; triage, assign, update, comment on, resolve, and close HR support tickets; upload and manage knowledge base documents; and review employee directory balances.
+- AI Agent Boundary: The AI Agent can execute ONLY five authorized self-service actions (check_leave_balance, submit_leave_request after explicit confirmation, create_hr_support_ticket after explicit confirmation, get_leave_request_status, get_hr_ticket_status). It strictly CANNOT approve/reject leave, resolve/close tickets, modify balances, update employee master data, or create IT Helpdesk tickets.
+
+========================================================================
+2. HR SUPPORT TICKET SUBMISSION WORKFLOW
+========================================================================
+2.1 When To Submit an HR Support Ticket
+Log an HR Support Ticket whenever you require HR review or human assistance, including:
+- Payroll deductions, Form-16 tax documents, or benefits/dependent enrollment confirmation.
+- Leave exceptions, sick leave medical certificates (for 3+ consecutive business days), or cancellation of a submitted leave request.
+- Policy clarification on working hours, hybrid approvals, or holiday adjustments.
+- Onboarding portal tokens, badge issuance, or department-approved specialized software access requests ("Onboarding & Access").
+- Employment verification letters, bank detail updates, or workplace/HR operations inquiries.
+
+Important Scope Rule: Do NOT raise HR Support Tickets for laptop hardware faults, OS errors, or router/VPN technical failures; contact IT Support (it-helpdesk@acme-enterprise.demo, Ext. 4400) for technical workstation issues.
+
+2.2 Required Fields for Creating a Ticket
+Every HR Support Ticket requires:
+  1. Category (exact 5 supported system categories)
+  2. Priority (Low, Medium, or High)
+  3. Subject (concise issue summary, minimum 3 characters)
+  4. Detailed Description (dates, context, or IDs, minimum 5 characters)
+
+2.3 How To Submit
+  - Option A (Manual Form): Open "HR Support Tickets" in the Employee Support AI Portal, select Category and Priority, enter Subject and Detailed Description, and click "Submit HR Ticket".
+  - Option B (AI Assistant): Ask the AI Assistant to create an HR ticket, provide all four details when prompted, review the staged Confirmation Card, and click "Confirm & Submit". Drafts expire after 15 minutes if unconfirmed.
+
+========================================================================
+3. SUPPORTED HR TICKET CATEGORIES AND PRIORITIES
+========================================================================
+3.1 Fixed Ticket Categories
+  1. Payroll & Benefits: Salary discrepancies, tax declarations, Form-16, reimbursement cycle inquiries, and medical insurance dependent changes.
+  2. Leave & Attendance: Medical certificate submission for 3+ day Sick Leave, requests to cancel/modify submitted leave requests, probation leave exceptions, and attendance queries.
+  3. Policy Clarification: Questions on Company Policies, hybrid schedule exceptions, or workplace guidelines requiring HR confirmation.
+  4. Onboarding & Access: Week 1 HR onboarding access gaps, missing corporate tokens/badges, and specialized software access requests with manager justification.
+  5. Workplace & HR Operations: Employment verification letters, address/emergency-contact updates, workplace conduct escalations, and offboarding coordination.
+
+3.2 Ticket Priorities and SLA Targets
+Verified Fixed Prototype SLA:
+  - High Priority: Initial HR review within 4 business hours.
+    Use High priority only for time-sensitive payroll holds, urgent onboarding access blocks on Day 1-2, active medical/emergency leave escalations, or urgent workplace conduct reports.
+
+Fictional Acme Enterprise Internal Policy SLA Targets (Medium & Low):
+  - Medium Priority (Fictional Company Target: initial HR review within 1 business day / 8 business hours):
+    Standard benefits inquiries, leave request withdrawals, verification letters needed within a week, and routine policy questions.
+  - Low Priority (Fictional Company Target: initial HR review within 2 business days):
+    General informational questions, advance record updates, or non-urgent administrative requests.
+
+========================================================================
+4. HR TICKET LIFECYCLE, OWNERSHIP, ESCALATION, AND CLOSURE
+========================================================================
+4.1 Ticket Status Lifecycle
+Every HR ticket progresses strictly through the four implemented lifecycle statuses:
+  1. Open: Initial status immediately after creation (via HR Support Tickets form or confirmed AI Agent action). Awaiting initial HR triage.
+  2. In Progress: An HR team member has reviewed the ticket, started investigation (e.g., coordinating with benefits broker or payroll), and posted progress notes.
+  3. Resolved: HR has completed the requested action or issued the answer and recorded a resolution comment visible to the employee.
+  4. Closed: Final archived state confirming the inquiry is concluded.
+
+4.2 Ownership, Assignment, and Privacy
+- A newly created ticket is strictly owned by the authenticated employee who created it. Employees can view ONLY their own tickets and comments; cross-employee access is blocked.
+- HR personnel view all employee tickets in the HR Dashboard Support Tickets queue, assign ownership (e.g., Priya Sharma for onboarding/benefits, Vikram Rao for escalations/operations), post transparent comments, and update status.
+
+4.3 Ticket Escalation and Closure Rules
+- If a High-priority ticket receives no HR response past 4 business hours (or a Medium-priority ticket exceeds 1 business day), the employee may post a polite follow-up note or email hr-support@acme-enterprise.demo quoting the Ticket ID (e.g., TKT-2026-108).
+- Escalated HR operational issues are reviewed by Vikram Rao (HR Operations Lead).
+- HR closes a ticket ("Closed") after posting clear resolution comments confirming delivery of letters, payroll adjustments, or policy decisions.
+
+4.4 Status Tracking by Employees
+Employees can check ticket progress anytime by:
+  - Opening "HR Support Tickets" in the Employee Support AI Portal and clicking "View Comments" on any ticket.
+  - Asking the AI Assistant (e.g., "What is the status of my HR support tickets?" or "Check ticket TKT-2026-108").
+
+========================================================================
+5. LEAVE APPLICATION AND HR APPROVAL WORKFLOW
+========================================================================
+5.1 Fixed Entitlement Reminder
+Employees receive 16 paid leave days annually: 8 Annual Leave, 5 Sick Leave, and 3 Casual Leave.
+
+5.2 Step-by-Step Leave Workflow
+  1. Employee checks balance (Leave & Balances or AI Assistant "check_leave_balance").
+  2. Employee prepares request (Manual form or AI Assistant "submit_leave_request" + explicit confirmation).
+  3. Request enters "Pending" status with zero balance deduction.
+  4. HR reviews request against team coverage, notice period (5 business days for >2 Annual Leave days), and remaining category balance within the verified SLA of 2 business days.
+  5. HR either Approves (status becomes "Approved" and days are deducted from the category balance) or Rejects (status becomes "Rejected" with mandatory HR remarks; zero days deducted).
+  6. Employee inspects final status and HR decision notes in Leave & Balances or via the AI Assistant ("get_leave_request_status").
+
+========================================================================
+6. EXPENSE REIMBURSEMENT WORKFLOW
+========================================================================
+6.1 Eligible Business Expenses
+Approved business travel (economy air/rail transit, lodging within hub per-diem caps, airport transfers) and pre-approved client meals are eligible for reimbursement when accompanied by itemized tax invoices/receipts.
+
+6.2 Verified Submission & Payout Timeline
+  1. Gather itemized receipts and manager email pre-approval for the trip or client meal.
+  2. Upload and submit travel and approved client meal receipts within 10 business days of trip completion through the Finance & Payroll expense intake process (or attach reference confirmation via an HR Support Ticket under "Payroll & Benefits" if clarification is needed).
+  3. Finance & Payroll validates receipts against travel policy within 5 business days of submission.
+  4. Approved reimbursements are processed and paid out in the next monthly payroll cycle alongside salary credit.
+
+========================================================================
+7. EMPLOYEE INFORMATION UPDATES AND INTERNAL COMMUNICATION
+========================================================================
+7.1 Employee Master Data Changes
+Employees cannot self-edit HR master records (legal name, department transfer, title, joining date, or role) inside the portal. To update personal contact details, bank account numbers, tax declarations, or emergency contacts, submit an HR Support Ticket under "Workplace & HR Operations" or "Payroll & Benefits".
+
+7.2 Internal Communication Etiquette for Workflows
+- Always cite your Request ID (e.g., LR-2026-041) or Ticket ID (e.g., TKT-2026-108) in follow-up messages.
+- Keep sensitive health records out of casual Team Chat channels; attach medical references strictly within private HR Support Tickets or encrypted emails to hr-support@acme-enterprise.demo.
+
+========================================================================
+8. SUMMARY OF RESPONSIBILITIES
+========================================================================
+Employee Responsibilities:
+- Choose the correct HR ticket category and honest priority level.
+- Confirm AI Agent drafts only after verifying every field.
+- Submit expense receipts within 10 business days of trip completion.
+- Use IT Helpdesk channels rather than HR tickets for hardware/VPN repairs.
+
+HR Responsibilities:
+- Meet verified SLAs: 4 business hours for High-priority HR tickets and 2 business days for standard leave requests.
+- Record clear approval/rejection notes and ticket resolution comments.
+- Protect employee confidentiality across all leave, medical, and payroll records.

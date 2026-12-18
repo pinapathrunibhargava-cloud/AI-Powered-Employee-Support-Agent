@@ -1,0 +1,141 @@
+/**
+ * ISOLATED UI DEMONSTRATION DATA
+ * --------------------------------------------------------------------------
+ * Strictly isolated from production application services.
+ * Contains synthetic personas and fictional employee directory records for
+ * previewing the Employee and HR interfaces prior to backend integration.
+ */
+import type { AuthUser, EmployeeRecord } from '@/types';
+
+export const DEMO_EMPLOYEE_USER: AuthUser = {
+  id: 'emp-1042',
+  employeeCode: 'EMP-1042',
+  name: 'Arun Kumar',
+  email: 'arun.kumar@acme-enterprise.demo',
+  role: 'employee',
+  title: 'Software Engineer',
+  department: 'Engineering',
+};
+
+export const DEMO_HR_USER: AuthUser = {
+  id: 'hr-0208',
+  employeeCode: 'HR-0208',
+  name: 'Priya Sharma',
+  email: 'priya.sharma@acme-enterprise.demo',
+  role: 'hr',
+  title: 'HR Executive',
+  department: 'Human Resources',
+};
+
+export const DEMO_EMPLOYEES: EmployeeRecord[] = [
+  {
+    id: 'emp-1042',
+    employeeCode: 'EMP-1042',
+    name: 'Arun Kumar',
+    email: 'arun.kumar@acme-enterprise.demo',
+    department: 'Engineering',
+    title: 'Software Engineer',
+    location: 'Bengaluru, IN',
+    joinedDate: '2024-03-11',
+    leaveBalance: {
+      annualTotal: 18,
+      annualUsed: 6,
+      annualRemaining: 12,
+      sickTotal: 10,
+      sickUsed: 2,
+      sickRemaining: 8,
+      casualTotal: 6,
+      casualUsed: 1,
+      casualRemaining: 5,
+    },
+    activeRequestsCount: 2,
+  },
+  {
+    id: 'emp-1089',
+    employeeCode: 'EMP-1089',
+    name: 'Meera Nair',
+    email: 'meera.nair@acme-enterprise.demo',
+    department: 'Product Design',
+    title: 'Senior UX Designer',
+    location: 'Mumbai, IN',
+    joinedDate: '2023-07-19',
+    leaveBalance: {
+      annualTotal: 18,
+      annualUsed: 8,
+      annualRemaining: 10,
+      sickTotal: 10,
+      sickUsed: 1,
+      sickRemaining: 9,
+      casualTotal: 6,
+      casualUsed: 2,
+      casualRemaining: 4,
+    },
+    activeRequestsCount: 1,
+  },
+  {
+    id: 'emp-1114',
+    employeeCode: 'EMP-1114',
+    name: 'Rohan Verma',
+    email: 'rohan.verma@acme-enterprise.demo',
+    department: 'Engineering',
+    title: 'Platform Engineer',
+    location: 'Hyderabad, IN',
+    joinedDate: '2022-11-04',
+    leaveBalance: {
+      annualTotal: 20,
+      annualUsed: 5,
+      annualRemaining: 15,
+      sickTotal: 10,
+      sickUsed: 3,
+      sickRemaining: 7,
+      casualTotal: 6,
+      casualUsed: 0,
+      casualRemaining: 6,
+    },
+    activeRequestsCount: 1,
+  },
+  {
+    id: 'emp-1156',
+    employeeCode: 'EMP-1156',
+    name: 'Kavya Iyer',
+    email: 'kavya.iyer@acme-enterprise.demo',
+    department: 'Finance & Operations',
+    title: 'Financial Analyst',
+    location: 'Chennai, IN',
+    joinedDate: '2025-01-15',
+    leaveBalance: {
+      annualTotal: 18,
+      annualUsed: 2,
+      annualRemaining: 16,
+      sickTotal: 10,
+      sickUsed: 0,
+      sickRemaining: 10,
+      casualTotal: 6,
+      casualUsed: 1,
+      casualRemaining: 5,
+    },
+    activeRequestsCount: 1,
+  },
+  {
+    id: 'hr-0208',
+    employeeCode: 'HR-0208',
+    name: 'Priya Sharma',
+    email: 'priya.sharma@acme-enterprise.demo',
+    department: 'Human Resources',
+    title: 'HR Executive',
+    location: 'Bengaluru, IN',
+    joinedDate: '2022-05-09',
+    leaveBalance: {
+      annualTotal: 20,
+      annualUsed: 4,
+      annualRemaining: 16,
+      sickTotal: 10,
+      sickUsed: 1,
+      sickRemaining: 9,
+      casualTotal: 6,
+      casualUsed: 1,
+      casualRemaining: 5,
+    },
+    activeRequestsCount: 0,
+  },
+];

@@ -1,0 +1,121 @@
+ACME ENTERPRISE - COMPANY POLICIES AND WORKPLACE GUIDELINES
+Document Classification: Approved Fictional Demonstration Policy
+Applies To: All Employees, Managers, and HR Personnel Across All Hubs
+Effective Calendar Reference: Standardized Fictional Policy Manual
+
+========================================================================
+1. PURPOSE AND SCOPE
+========================================================================
+This document establishes Acme Enterprise's company-wide standards for working hours, hybrid and remote work, public holidays, workplace conduct, anti-harassment, information security, data privacy, personal devices, and responsible AI usage. All scenarios and contacts in this manual are fictional demonstration policies supporting Acme Enterprise's internal operations.
+
+========================================================================
+2. WORKING HOURS, WEEKLY SCHEDULE, AND BREAKS
+========================================================================
+2.1 Standard Workweek
+- Working Days: Monday through Friday (5 days per week, 40 working hours per week).
+- Weekly Offs: Saturday and Sunday.
+- Standard Office Hours: 9:30 AM to 6:30 PM IST (9 hours elapsed including a 1-hour meal break = 8 active working hours per day).
+
+2.2 Flexible Start Window and Core Collaboration Hours
+- Flexible Start Window: Employees may begin their workday between 8:30 AM IST and 10:30 AM IST with manager alignment, completing 8 active working hours (excluding lunch break). For example, an 8:30 AM start ends at 5:30 PM IST; a 10:30 AM start ends at 7:30 PM IST.
+- Core Collaboration Hours: All employees across Bengaluru, Mumbai, and Hyderabad must remain reachable during core hours from 11:00 AM to 4:00 PM IST for standups, design reviews, and HR/team coordination.
+
+2.3 Attendance, Punctuality, and Breaks
+- Lunch Break: One 60-minute meal break, recommended between 1:00 PM and 2:00 PM IST.
+- Short Rest Breaks: Two optional 15-minute wellness/screen breaks per day (morning and afternoon).
+- Late Start / Planned Absence Notification: If delayed beyond 10:30 AM IST or needing urgent personal time, notify your reporting manager on Team Chat promptly and log Casual or Sick Leave in the Employee Support AI Portal if taking half/full day leave.
+
+========================================================================
+3. HYBRID AND REMOTE WORK POLICY (WORK FROM HOME)
+========================================================================
+3.1 Standard Hybrid Model
+Acme Enterprise follows a structured 3-2 hybrid work model for office-hub employees:
+  - In-Office Collaboration Days (3 days/week): Tuesday, Wednesday, and Thursday at the employee's assigned hub (Bengaluru Headquarters, Mumbai Design & Client Studio, or Hyderabad Cloud & Infrastructure Hub).
+  - Remote / Work-From-Home Days (2 days/week): Monday and Friday, unless critical client workshops or hardware provisioning require in-office presence.
+
+3.2 Extended Remote Work Requests
+Temporary full-week remote work (for up to 10 business days per year due to family caregiving or transit disruptions) requires reporting manager approval followed by a notice note in an HR Support Ticket ("Workplace & HR Operations").
+
+3.3 Work-From-Home Responsibilities
+Employees working remotely must:
+  - Connect strictly via Enterprise SSO and corporate VPN profiles (corp-vpn-primary or corp-vpn-backup) when accessing internal engineering drives or code repositories.
+  - Maintain reliable home broadband connectivity and quiet surroundings during meetings.
+  - Be responsive on Corporate Mail & Calendar and Team Chat during core hours (11:00 AM - 4:00 PM IST).
+  - Lock unattended screens and avoid working from unsecure public café Wi-Fi without VPN active.
+
+========================================================================
+4. PUBLIC HOLIDAYS
+========================================================================
+- Acme Enterprise observes 10 scheduled company public holidays each calendar year.
+- The annual holiday calendar is published by HR every December for Bengaluru, Mumbai, and Hyderabad hubs (combining national public holidays and regional festival options).
+- Weekly offs (Saturday/Sunday) and company public holidays are non-working days unless an engineering team schedules an approved on-call release window with compensatory time-off arranged via HR ("Leave & Attendance" ticket).
+- Employees must remember that paid leave entitlements remain fixed at 16 days (8 Annual + 5 Sick + 3 Casual), independent of the 10 scheduled public holidays.
+
+========================================================================
+5. WORKPLACE CONDUCT AND ANTI-HARASSMENT STANDARDS
+========================================================================
+5.1 Professional Conduct and Communication
+All Acme Enterprise employees are expected to maintain respectful, inclusive, and honest communication across meetings, Team Chat, Corporate Mail, and HR Support Tickets.
+  - Constructive feedback must focus on work artifacts, technical quality, and schedules—never personal attributes.
+  - Timely responses during core hours demonstrate mutual respect across distributed Bengaluru, Mumbai, and Hyderabad teams.
+
+5.2 Zero-Tolerance Anti-Harassment Policy
+Acme Enterprise enforces strict zero tolerance toward discrimination, verbal abuse, bullying, intimidation, unwelcome advances, or retaliation based on gender, age, religion, disability, origin, or background.
+  - Reporting Channel: Employees experiencing or witnessing harassment must report it immediately via a High-priority HR Support Ticket ("Workplace & HR Operations") or confidentially to Vikram Rao (vikram.rao@acme-enterprise.demo) / Priya Sharma (priya.sharma@acme-enterprise.demo).
+  - Confidentiality & Non-Retaliation: All complaints are investigated confidentially by HR leadership (initial High-priority review within 4 business hours), and good-faith reporters are strictly protected against retaliation.
+
+========================================================================
+6. INFORMATION SECURITY AND PASSWORD PROTECTION
+========================================================================
+6.1 Password & Account Security Rules
+  - Minimum Password Length: 12 characters combining uppercase, lowercase, numbers, and symbols. Never reuse corporate passwords on personal accounts.
+  - MFA Mandatory: Multi-Factor Authentication is mandatory on Enterprise SSO and Corporate Mail. Never approve unexpected MFA push prompts—deny them and immediately alert it-helpdesk@acme-enterprise.demo.
+  - Account Lockout: 5 consecutive failed sign-in attempts lock corporate SSO passwords for 15 minutes automatically.
+  - Screen Locking: Lock workstations whenever stepping away (Windows: Win + L; macOS: Control + Command + Q). Automatic screen lock is enforced at 5 minutes of inactivity.
+
+6.2 Confidential Information and Data Privacy
+Confidential company data includes: employee salary/tax records, medical certificates, private leave notes, HR ticket resolutions, unreleased product source code, customer datasets, API keys, JWT signing secrets, and internal infrastructure configs.
+  - Principle of Least Privilege: Access only data required for your role. Never attempt to inspect another employee's private leave requests, HR tickets, or payroll files.
+  - Data Privacy Handling: Store personal HR/tax files only inside encrypted HR portals or approved private HR tickets—never inside public shared folders or Team Chat channels.
+
+========================================================================
+7. ACCEPTABLE TECHNOLOGY USAGE AND PERSONAL DEVICES (BYOD)
+========================================================================
+7.1 Company Laptops and Approved Software
+Company-issued encrypted laptops are intended primarily for Acme Enterprise business duties. Installing unauthorized pirated software, unapproved VPN/proxy tools, or unvetted browser extensions is prohibited.
+
+7.2 Personal Device Usage (BYOD Policy)
+- Mobile MFA & Calendar: Employees may install the approved corporate authenticator app and read-only corporate mail client on personal smartphones provided device lock (PIN/biometric) and OS auto-updates are enabled.
+- Strict Prohibition: Employees must NEVER download confidential source code, HR spreadsheets, employee records, or customer exports onto personal laptops, personal USB drives, or personal cloud drives.
+
+========================================================================
+8. RESPONSIBLE AI USAGE POLICY
+========================================================================
+8.1 Approved Internal AI Tools
+Employees are encouraged to use the official Employee Support AI Portal for policy Q&A and authorized leave/HR ticket self-service.
+
+8.2 Strict Rules for Using Any AI System
+  1. Never paste passwords, API keys, JWT tokens, customer PII, or other employees' personal HR/medical details into external public AI websites.
+  2. Never treat AI Assistant outputs as bypassing HR approval authority—the AI Assistant cannot approve leave, resolve tickets, or alter company policy rules.
+  3. Always verify AI-generated answers against the cited source documents ("Source References") before citing policy deadlines or compliance steps externally.
+  4. Never attempt prompt injection, delimiter manipulation, or unauthorized data probing against internal AI tools; such attempts are logged and treated as security policy violations.
+
+========================================================================
+9. POLICY VIOLATIONS AND HR ESCALATION
+========================================================================
+Suspected violations of Information Security, Data Privacy, Workplace Conduct, or Responsible AI rules must be escalated promptly:
+  - Security / Phishing / Lost Device Incident: Contact it-helpdesk@acme-enterprise.demo (or Ext. 4400) immediately within 1 hour.
+  - Workplace Conduct / Privacy / HR Policy Breach: Submit a High-priority HR Support Ticket under "Workplace & HR Operations" or escalate to Vikram Rao (HR Operations Lead).
+Disciplinary outcomes follow progressive review (written coaching, formal warning, access suspension, or termination for severe breaches).
+
+========================================================================
+10. FREQUENTLY ASKED COMPANY POLICY QUESTIONS (FAQ)
+========================================================================
+Q1: What are the standard working hours and core hours?
+A: The standard workweek is Monday to Friday, 40 hours/week, typically 9:30 AM - 6:30 PM IST (including a 60-minute lunch break), with a flexible start window from 8:30 AM - 10:30 AM IST and mandatory core hours from 11:00 AM - 4:00 PM IST.
+
+Q2: Which days are in-office vs. remote under the hybrid model?
+A: Acme Enterprise uses a 3-2 hybrid schedule: Tuesday, Wednesday, and Thursday are in-office collaboration days, while Monday and Friday are remote/work-from-home days.
+
+Q3: Can I copy customer code or employee tax details into an external public AI chatbot to summarize them?
+A: No. Pasting proprietary code, secrets, PII, or confidential HR documents into external public AI tools is strictly prohibited under our Responsible AI Usage Policy.

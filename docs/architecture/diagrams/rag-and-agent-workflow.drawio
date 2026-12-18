@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.7.0">
+  <diagram id="combined-rag-and-controlled-agent-workflow" name="Combined RAG and Controlled Agent Workflow">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sec-a" value="&lt;b&gt;A. Knowledge Ingestion &amp;amp; Vector Indexing Workflow (HR Personnel Only)&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[require_hr]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="24" y="74" width="1472" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="&lt;b&gt;1. HR Document Upload&lt;/b&gt;&amp;lt;br&amp;gt;POST /hr/knowledge-base/documents&amp;lt;br&amp;gt;.pdf, .docx, .txt, .md (&amp;lt;=15 MB)&amp;lt;br&amp;gt;Path traversal &amp;amp; size validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="44" y="118" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="&lt;b&gt;2. Storage &amp;amp; Text Extraction&lt;/b&gt;&amp;lt;br&amp;gt;Save original to /app/data&amp;lt;br&amp;gt;Extract text (pypdf / python-docx)&amp;lt;br&amp;gt;Whitespace normalization" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="310" y="118" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="&lt;b&gt;3. Deterministic Chunking &amp;amp; MySQL&lt;/b&gt;&amp;lt;br&amp;gt;1,000-char chunks, 150 overlap&amp;lt;br&amp;gt;Persist knowledge_documents &amp;amp;&amp;lt;br&amp;gt;document_chunks in MySQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="596" y="118" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="&lt;b&gt;4. Local CPU Embedding&lt;/b&gt;&amp;lt;br&amp;gt;sentence-transformers/&amp;lt;br&amp;gt;all-MiniLM-L6-v2 (384-d)&amp;lt;br&amp;gt;L2-normalized vectors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="902" y="118" width="265" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="&lt;b&gt;5. ChromaDB Vector Indexing&lt;/b&gt;&amp;lt;br&amp;gt;Collection: employee_support_knowledge&amp;lt;br&amp;gt;Cosine HNSW, deterministic IDs:&amp;lt;br&amp;gt;{document_id}::chunk_{idx}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1213" y="118" width="263" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-b" value="&lt;b&gt;B. Employee RAG Question-Answering Flow (Grounded Retrieval &amp;amp; Citations)&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[require_employee]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="24" y="268" width="1472" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="&lt;b&gt;1. Employee Question&lt;/b&gt;&amp;lt;br&amp;gt;POST /api/v1/assistant/chat&amp;lt;br&amp;gt;JWT authenticated employee&amp;lt;br&amp;gt;Load/create conversation (0005)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="44" y="312" width="230" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;2. Cosine Similarity Retrieval&lt;/b&gt;&amp;lt;br&amp;gt;Embed query (all-MiniLM-L6-v2)&amp;lt;br&amp;gt;ChromaDB top_k=5, threshold &amp;gt;=0.35&amp;lt;br&amp;gt;Max 2 primary chunks/doc, &amp;lt;=8000 chars" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="312" width="275" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;3. Unavailable Info Fallback&lt;/b&gt;&amp;lt;br&amp;gt;If empty_knowledge_base or&amp;lt;br&amp;gt;no_relevant_information:&amp;lt;br&amp;gt;Return safe fallback (no fabrication)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#BE123C;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="312" width="255" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="&lt;b&gt;4. Grounded Groq Generation&lt;/b&gt;&amp;lt;br&amp;gt;Wrap chunks in &amp;lt;&amp;lt;&amp;lt;UNTRUSTED_&amp;lt;br&amp;gt;DOCUMENT_CONTENT&amp;gt;&amp;gt;&amp;gt; delimiters&amp;lt;br&amp;gt;Groq openai/gpt-oss-120b (temp=0.2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="940" y="312" width="265" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="&lt;b&gt;5. Cited Response &amp;amp; Persist&lt;/b&gt;&amp;lt;br&amp;gt;Deduplicated Source References&amp;lt;br&amp;gt;(collapsed by default in UI)&amp;lt;br&amp;gt;Persist in assistant_messages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="312" width="226" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-c" value="&lt;b&gt;C. Controlled AI Agent Orchestration, Five Permitted Tools &amp;amp; Confirmation Security&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[No Direct LLM-to-MySQL Access]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#3730A3;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="24" y="472" width="1472" height="422" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="&lt;b&gt;1. Agent Turn &amp;amp; History&lt;/b&gt;&amp;lt;br&amp;gt;agent_service.run_assistant_turn&amp;lt;br&amp;gt;Inject RAG [SOURCE] + UTC date&amp;lt;br&amp;gt;Sanitized history (&amp;lt;=8 turns, &amp;lt;=1500 ch)&amp;lt;br&amp;gt;Groq parallel_tool_calls=False, max 3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3730A3;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="44" y="520" width="225" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="&lt;b&gt;2. Tool Selection &amp;amp; Validation&lt;/b&gt;&amp;lt;br&amp;gt;Closed allowlist (5 tools only)&amp;lt;br&amp;gt;Pydantic extra=&amp;quot;forbid&amp;quot; schema check&amp;lt;br&amp;gt;Reject model-supplied employee_id&amp;lt;br&amp;gt;Identity strictly from JWT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="305" y="520" width="245" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d-ro" value="&lt;b&gt;D1. Read-Only Tools (Immediate Execution)&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[READ_ONLY_TOOLS]&lt;/i&gt;&amp;lt;br&amp;gt;1. check_leave_balance (0 args, 16-day entitlements)&amp;lt;br&amp;gt;2. get_leave_request_status (own requests only)&amp;lt;br&amp;gt;3. get_hr_ticket_status (own HR tickets only)&amp;lt;br&amp;gt;Ownership enforced via employee/leave/ticket services" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="595" y="515" width="420" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ro-out" value="&lt;b&gt;Read-Only Tool Result Receipt&lt;/b&gt;&amp;lt;br&amp;gt;Backend queries MySQL on behalf of current_user.id&amp;lt;br&amp;gt;Groq summarizes structured result -&amp;gt; Assistant UI&amp;lt;br&amp;gt;Persisted in assistant_messages (metadata_json)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="525" width="406" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="d-wr" value="&lt;b&gt;D2. Write Tools (Confirmation Required)&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[WRITE_TOOLS]&lt;/i&gt;&amp;lt;br&amp;gt;4. submit_leave_request (type, dates, reason)&amp;lt;br&amp;gt;5. create_hr_support_ticket (HR categories only)&amp;lt;br&amp;gt;Dry-run business-rule validation first (no DB write)&amp;lt;br&amp;gt;Prohibited: HR approve/reject, ticket resolve, SQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="44" y="690" width="390" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sec" value="&lt;b&gt;E. Pending Action &amp;amp; Confirmation Security&lt;/b&gt;&amp;lt;br&amp;gt;&lt;i&gt;[Security Controls]&lt;/i&gt;&amp;lt;br&amp;gt;Persist PendingAgentAction in MySQL&amp;lt;br&amp;gt;HMAC-SHA256 payload integrity signature&amp;lt;br&amp;gt;15-minute UTC TTL expiry (UtcDatetime)&amp;lt;br&amp;gt;Atomic Pending -&amp;gt; Confirmed (replay guard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#BE123C;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="475" y="690" width="330" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="c-confirm" value="&lt;b&gt;Employee Explicit Confirmation&lt;/b&gt;&amp;lt;br&amp;gt;UI displays Confirmation Draft Card&amp;lt;br&amp;gt;Confirm -&amp;gt; POST /assistant/confirm&amp;lt;br&amp;gt;Cancel -&amp;gt; POST /actions/{id}/cancel&amp;lt;br&amp;gt;Ownership + HMAC + TTL verified" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3730A3;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="845" y="690" width="290" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="c-exec" value="&lt;b&gt;Atomic Execution &amp;amp; Receipt&lt;/b&gt;&amp;lt;br&amp;gt;Execute via leave_service / ticket_service&amp;lt;br&amp;gt;Commit single LR-... or TKT-... record&amp;lt;br&amp;gt;Persist confirmation receipt in&amp;lt;br&amp;gt;assistant_messages &amp;amp; return to UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#0F172A;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=11;strokeWidth=1.5;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="690" width="301" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="ea1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#2563EB;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="264" y="173" as="sourcePoint" />
+            <mxPoint x="310" y="173" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A5F;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#1E3A5F;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="173" as="sourcePoint" />
+            <mxPoint x="596" y="173" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea3" value="Chunks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="856" y="173" as="sourcePoint" />
+            <mxPoint x="902" y="173" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea4" value="Vectors" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1167" y="173" as="sourcePoint" />
+            <mxPoint x="1213" y="173" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#2563EB;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="274" y="371" as="sourcePoint" />
+            <mxPoint x="320" y="371" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb2" value="No Match" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#BE123C;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#BE123C;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="595" y="371" as="sourcePoint" />
+            <mxPoint x="640" y="371" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb3" value="Grounded Context" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="457" y="312" as="sourcePoint" />
+            <mxPoint x="1072" y="312" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="457" y="290" />
+              <mxPoint x="1072" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb4" value="Answer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#2563EB;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1205" y="371" as="sourcePoint" />
+            <mxPoint x="1250" y="371" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ec1" value="Tool Call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#D97706;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="269" y="585" as="sourcePoint" />
+            <mxPoint x="305" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ec2" value="Read-Only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="585" as="sourcePoint" />
+            <mxPoint x="595" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ec3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1015" y="585" as="sourcePoint" />
+            <mxPoint x="1070" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ec4" value="Write Tool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#D97706;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="650" as="sourcePoint" />
+            <mxPoint x="239" y="690" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="427" y="672" />
+              <mxPoint x="239" y="672" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ec5" value="Stage Draft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#BE123C;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#BE123C;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="434" y="777" as="sourcePoint" />
+            <mxPoint x="475" y="777" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ec6" value="Draft Card" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3730A3;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#3730A3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="805" y="777" as="sourcePoint" />
+            <mxPoint x="845" y="777" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ec7" value="Verified" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Inter,Segoe UI,Arial,sans-serif;fontSize=10;fontColor=#059669;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1135" y="777" as="sourcePoint" />
+            <mxPoint x="1175" y="777" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

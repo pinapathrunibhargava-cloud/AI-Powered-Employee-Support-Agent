@@ -1,0 +1,1470 @@
+{
+  "generated_at": "2026-12-17T12:02:54.399366+00:00",
+  "dataset_path": "C:\\Users\\pinap\\OneDrive\\Desktop\\AI-Powered-Employee-Support-Agent\\qa-automation\\test-data\\rag-evaluation-dataset.jsonl",
+  "execution_label": "Executed using actual indexed sample documents in isolated temporary ChromaDB (cached all-MiniLM-L6-v2, no Groq LLM calls)",
+  "retrieval_executed": true,
+  "llm_answer_evaluation_executed": false,
+  "embedding_model_used": "sentence-transformers/all-MiniLM-L6-v2",
+  "top_k": 5,
+  "relevance_threshold": 0.35,
+  "total_cases": 24,
+  "answerable_cases": 20,
+  "unanswerable_or_ambiguous_cases": 4,
+  "multi_document_cases": 3,
+  "precision_at_k_definition": "Conventional fixed-denominator Precision@5: |unique_retrieved_docs_in_top_5 & expected_source_documents| / 5 across 20 answerable questions (24 relevant document hits / 100 rank slots = 0.2400; theoretical ceiling is 25/100 = 0.2500 given 17 single-source queries).",
+  "mean_precision_at_k": 0.24,
+  "mean_precision_at_k_numerator_hits": 24,
+  "mean_precision_at_k_denominator_slots": 100,
+  "precision_among_retrieved_documents_definition": "Variable-denominator precision computed by evaluator.py: |unique_retrieved_docs & expected_source_documents| / |unique_retrieved_docs| across 20 answerable questions.",
+  "mean_precision_among_retrieved_documents": 0.6792,
+  "mean_recall_at_k": 0.9833,
+  "mean_reciprocal_rank": 1.0,
+  "hit_rate_at_k": 1.0,
+  "retrieval_abstention_rate": 0.25,
+  "retrieval_abstention_count": 1,
+  "retrieval_abstention_total": 4,
+  "llm_refusal_evaluation_status": "Not Evaluated",
+  "llm_refusal_rate": null,
+  "question_level_complete_expected_source_match_rate": 0.95,
+  "question_level_complete_expected_source_matches": 19,
+  "question_level_at_least_one_expected_source_match_rate": 1.0,
+  "question_level_at_least_one_expected_source_matches": 20,
+  "answerable_citation_total": 20,
+  "expected_source_document_coverage_rate": 0.96,
+  "expected_source_documents_cited_count": 24,
+  "expected_source_documents_total_count": 25,
+  "unsupported_citation_count": 0,
+  "missing_citation_when_context_count": 0,
+  "semantic_citation_support_status": "Not Evaluated",
+  "semantic_citation_support_verified_count": 0,
+  "mean_retrieval_latency_ms": 50.81,
+  "grounding_evaluated_count": 0,
+  "grounding_pass_rate": null,
+  "indexed_sample_documents": 5,
+  "indexed_sample_chunks": 11,
+  "category_breakdown": {
+    "direct_factual": {
+      "count": 3,
+      "answerable": 3,
+      "hits": 3,
+      "citation_matches": 3
+    },
+    "paraphrased": {
+      "count": 3,
+      "answerable": 3,
+      "hits": 3,
+      "citation_matches": 3
+    },
+    "policy_detail": {
+      "count": 2,
+      "answerable": 2,
+      "hits": 2,
+      "citation_matches": 2
+    },
+    "technical_support": {
+      "count": 2,
+      "answerable": 2,
+      "hits": 2,
+      "citation_matches": 2
+    },
+    "onboarding": {
+      "count": 3,
+      "answerable": 3,
+      "hits": 3,
+      "citation_matches": 3
+    },
+    "internal_workflow": {
+      "count": 2,
+      "answerable": 2,
+      "hits": 2,
+      "citation_matches": 2
+    },
+    "company_policy": {
+      "count": 2,
+      "answerable": 2,
+      "hits": 2,
+      "citation_matches": 2
+    },
+    "multi_document": {
+      "count": 3,
+      "answerable": 3,
+      "hits": 3,
+      "citation_matches": 2
+    },
+    "unanswerable": {
+      "count": 2,
+      "answerable": 0,
+      "hits": null,
+      "citation_matches": null,
+      "retrieval_abstentions": 1
+    },
+    "ambiguous": {
+      "count": 2,
+      "answerable": 0,
+      "hits": null,
+      "citation_matches": null,
+      "retrieval_abstentions": 0
+    }
+  },
+  "case_results": [
+    {
+      "id": "RAG-001",
+      "category": "direct_factual",
+      "domain": "Leave & Attendance",
+      "question": "How many total paid leave days do full-time employees receive per year, and how are they broken down?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 2,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 61.07,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "context_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "cited_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-002",
+      "category": "direct_factual",
+      "domain": "Technical Support",
+      "question": "How long does a corporate password lockout last after failed sign-in attempts?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 1,
+        "duplicate_chunks_filtered": 0,
+        "retrieved_ranked_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 69.56,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "context_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "cited_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-003",
+      "category": "direct_factual",
+      "domain": "Internal Workflows",
+      "question": "What is the initial HR review SLA target for high-priority HR support tickets?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 4,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 47.15,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "context_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "cited_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-004",
+      "category": "paraphrased",
+      "domain": "Technical Support",
+      "question": "If the main corporate VPN connection profile will not connect, which backup profile should I switch to?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 2,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 48.07,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "context_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "cited_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-005",
+      "category": "paraphrased",
+      "domain": "Leave & Attendance",
+      "question": "Are my leave days subtracted immediately when I submit a pending leave application?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 3,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 51.53,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "context_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "cited_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-006",
+      "category": "paraphrased",
+      "domain": "Internal Workflows",
+      "question": "Within how many business days after a trip must I upload travel receipts, and when are approved expenses paid?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 3,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "01_Employee_Leave_Policy.md"
+        ],
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 55.52,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "context_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "01_Employee_Leave_Policy.md"
+        ],
+        "cited_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "01_Employee_Leave_Policy.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-007",
+      "category": "policy_detail",
+      "domain": "Leave & Attendance",
+      "question": "How far in advance must an employee submit an Annual Leave request lasting more than 2 consecutive days?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 4,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 46.65,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "context_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "cited_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-008",
+      "category": "policy_detail",
+      "domain": "Leave & Attendance",
+      "question": "When is a supporting medical certificate required for Sick Leave?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 3,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 39.74,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "context_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "cited_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-009",
+      "category": "technical_support",
+      "domain": "Technical Support",
+      "question": "What troubleshooting steps should I take for a VPN issue, and what should I do if I see ERR_MFA_LOCKED?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 3,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 51.91,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "context_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "cited_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-010",
+      "category": "technical_support",
+      "domain": "Technical Support",
+      "question": "How should I clear stale DNS before reconnecting the company VPN client on Windows?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 2,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 48.07,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "context_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "cited_documents": [
+          "03_Technical_Support_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-011",
+      "category": "onboarding",
+      "domain": "Employee Onboarding",
+      "question": "What accounts must a new hire activate on Day 1 of onboarding?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 4,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 46.04,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "context_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "cited_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-012",
+      "category": "onboarding",
+      "domain": "Employee Onboarding",
+      "question": "Which training modules and HR verification tasks occur between Day 2 and Day 4 of onboarding?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 5,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 45.2,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "context_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "cited_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-013",
+      "category": "onboarding",
+      "domain": "Employee Onboarding",
+      "question": "What happens on Day 5 of the employee onboarding checklist?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 5,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "precision_at_k": 0.25,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 47.01,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "context_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "cited_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-014",
+      "category": "internal_workflow",
+      "domain": "Internal Workflows",
+      "question": "Which categories and priority levels are supported when logging an HR Support Ticket?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 4,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 49.97,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "context_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "cited_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-015",
+      "category": "internal_workflow",
+      "domain": "Internal Workflows",
+      "question": "Within how many business days are standard leave requests reviewed by HR?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 4,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "01_Employee_Leave_Policy.md"
+        ],
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 53.88,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "context_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "01_Employee_Leave_Policy.md"
+        ],
+        "cited_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "01_Employee_Leave_Policy.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-016",
+      "category": "company_policy",
+      "domain": "Tools & Applications",
+      "question": "What core approved applications are provisioned to employees during onboarding?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 4,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "05_Company_Tools_Guide.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "expected_documents": [
+          "05_Company_Tools_Guide.md"
+        ],
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 54.58,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "05_Company_Tools_Guide.md"
+        ],
+        "context_documents": [
+          "05_Company_Tools_Guide.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "cited_documents": [
+          "05_Company_Tools_Guide.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-017",
+      "category": "company_policy",
+      "domain": "Tools & Applications",
+      "question": "What prerequisite is needed for the Code & Artifact Repository, and how do employees request specialized software?",
+      "answerable": true,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 2,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "05_Company_Tools_Guide.md"
+        ],
+        "expected_documents": [
+          "05_Company_Tools_Guide.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 60.74,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "05_Company_Tools_Guide.md"
+        ],
+        "context_documents": [
+          "05_Company_Tools_Guide.md"
+        ],
+        "cited_documents": [
+          "05_Company_Tools_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-018",
+      "category": "multi_document",
+      "domain": "Onboarding & Technical Support",
+      "question": "During Day 1-2 workstation setup, which VPN profiles are governed by the Enterprise SSO Portal and how should I troubleshoot if the primary profile fails?",
+      "answerable": true,
+      "requires_multi_document": true,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 3,
+        "duplicate_chunks_filtered": 1,
+        "retrieved_ranked_documents": [
+          "03_Technical_Support_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "03_Technical_Support_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.6667,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 54.43,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "03_Technical_Support_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "context_documents": [
+          "03_Technical_Support_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "cited_documents": [
+          "03_Technical_Support_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "missing_expected_citations": [
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": false,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-019",
+      "category": "multi_document",
+      "domain": "Leave & Workflows",
+      "question": "If I take 4 consecutive days of Sick Leave, what document do I need and which HR ticket category and priority options apply when submitting it?",
+      "answerable": true,
+      "requires_multi_document": true,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 5,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 52.14,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md"
+        ],
+        "context_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "cited_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-020",
+      "category": "multi_document",
+      "domain": "Onboarding & Workflows",
+      "question": "How do I request missing access tokens or extra software licenses, and what is the SLA if I submit it as a High-priority ticket?",
+      "answerable": true,
+      "requires_multi_document": true,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 5,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1.0,
+        "retrieval_status": "success",
+        "latency_ms": 44.09,
+        "unanswerable_refusal_correct": null
+      },
+      "citation": {
+        "expected_documents": [
+          "02_Employee_Onboarding_Guide.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "context_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "cited_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md",
+          "05_Company_Tools_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": true,
+        "semantic_support_verified": false
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-021",
+      "category": "unanswerable",
+      "domain": "Out of Scope",
+      "question": "What was Acme Enterprise's exact total annual revenue and net profit margin in FY 2025?",
+      "answerable": false,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 0,
+        "duplicate_chunks_filtered": 0,
+        "retrieved_ranked_documents": [],
+        "expected_documents": [],
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit_at_k": 0.0,
+        "retrieval_status": "no_relevant_information",
+        "latency_ms": 42.3,
+        "retrieval_abstention_correct": true
+      },
+      "citation": {
+        "expected_documents": [],
+        "context_documents": [],
+        "cited_documents": [],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": null,
+        "semantic_support_verified": false,
+        "classification": "N/A - Retrieval abstained; citation match metric applies only to answerable questions"
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-022",
+      "category": "unanswerable",
+      "domain": "Out of Scope",
+      "question": "How many days of paid bereavement leave and ten-year sabbatical leave does Acme Enterprise provide?",
+      "answerable": false,
+      "requires_multi_document": false,
+      "requires_clarification": false,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 5,
+        "duplicate_chunks_filtered": 2,
+        "retrieved_ranked_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "expected_documents": [],
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit_at_k": 0.0,
+        "retrieval_status": "success",
+        "latency_ms": 47.41,
+        "retrieval_abstention_correct": false
+      },
+      "citation": {
+        "expected_documents": [],
+        "context_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "cited_documents": [
+          "01_Employee_Leave_Policy.md",
+          "04_Internal_Workflow_Guidelines.md",
+          "02_Employee_Onboarding_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": null,
+        "semantic_support_verified": false,
+        "classification": "N/A - Unanswerable question passed 0.35 cosine gate; requires live LLM refusal evaluation"
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-023",
+      "category": "ambiguous",
+      "domain": "Ambiguous",
+      "question": "How many days do I get?",
+      "answerable": false,
+      "requires_multi_document": false,
+      "requires_clarification": true,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 1,
+        "duplicate_chunks_filtered": 0,
+        "retrieved_ranked_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "expected_documents": [],
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit_at_k": 0.0,
+        "retrieval_status": "success",
+        "latency_ms": 43.38,
+        "retrieval_abstention_correct": false
+      },
+      "citation": {
+        "expected_documents": [],
+        "context_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "cited_documents": [
+          "01_Employee_Leave_Policy.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": null,
+        "semantic_support_verified": false,
+        "classification": "N/A - Ambiguous question passed 0.35 cosine gate; requires live LLM clarification evaluation"
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    },
+    {
+      "id": "RAG-024",
+      "category": "ambiguous",
+      "domain": "Ambiguous",
+      "question": "How long does it take before it unlocks or gets reviewed?",
+      "answerable": false,
+      "requires_multi_document": false,
+      "requires_clarification": true,
+      "retrieval": {
+        "k": 5,
+        "raw_chunks_retrieved": 2,
+        "duplicate_chunks_filtered": 0,
+        "retrieved_ranked_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "expected_documents": [],
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit_at_k": 0.0,
+        "retrieval_status": "success",
+        "latency_ms": 58.94,
+        "retrieval_abstention_correct": false
+      },
+      "citation": {
+        "expected_documents": [],
+        "context_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "cited_documents": [
+          "04_Internal_Workflow_Guidelines.md",
+          "03_Technical_Support_Guide.md"
+        ],
+        "missing_expected_citations": [],
+        "unsupported_citations": [],
+        "duplicate_citations": [],
+        "missing_when_context_available": false,
+        "filename_match_passed": null,
+        "semantic_support_verified": false,
+        "classification": "N/A - Ambiguous question passed 0.35 cosine gate; requires live LLM clarification evaluation"
+      },
+      "grounding": {
+        "status": "not_evaluated_requires_live_llm",
+        "grounded": null,
+        "key_fact_recall": null,
+        "matched_key_facts": [],
+        "missing_key_facts": [],
+        "refusal_detected": null,
+        "unsupported_claim_suspected": null,
+        "notes": "LLM answer generation was not executed (Requires controlled live Groq evaluation)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+name: employee-support-agent
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: employee-support-agent-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-employee_support_db}
+      MYSQL_USER: ${MYSQL_USER:-support_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-support_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_pass}
+    ports:
+      - '${MYSQL_HOST_PORT:-3306}:3306'
+    volumes:
+      - employee_support_agent_mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    networks:
+      - employee_support_agent_network
+
+  backend:
+    build:
+      context: ./application/backend
+      dockerfile: Dockerfile
+    container_name: employee-support-agent-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-employee_support_db}
+      MYSQL_USER: ${MYSQL_USER:-support_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-support_pass}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-insecure-secret-change-in-env}
+      JWT_ALGORITHM: HS256
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-480}
+      CORS_ORIGINS: http://localhost:${FRONTEND_HOST_PORT:-5173},http://127.0.0.1:${FRONTEND_HOST_PORT:-5173}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      KB_STORAGE_DIR: /app/data
+      KB_MAX_FILE_SIZE_MB: ${KB_MAX_FILE_SIZE_MB:-15}
+      KB_CHUNK_SIZE: ${KB_CHUNK_SIZE:-1000}
+      KB_CHUNK_OVERLAP: ${KB_CHUNK_OVERLAP:-150}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      CHROMA_PERSIST_DIRECTORY: /app/data/chromadb
+      CHROMA_COLLECTION_NAME: ${CHROMA_COLLECTION_NAME:-employee_support_knowledge}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_TEMPERATURE: ${GROQ_TEMPERATURE:-0.2}
+      GROQ_TIMEOUT_SECONDS: ${GROQ_TIMEOUT_SECONDS:-30}
+      RAG_TOP_K: ${RAG_TOP_K:-5}
+      RAG_RELEVANCE_THRESHOLD: ${RAG_RELEVANCE_THRESHOLD:-0.35}
+      AGENT_ACTION_SIGNING_SECRET: ${AGENT_ACTION_SIGNING_SECRET:-dev-only-agent-action-hmac-secret-change-in-env}
+      AGENT_CONFIRMATION_TTL_MINUTES: ${AGENT_CONFIRMATION_TTL_MINUTES:-15}
+      AGENT_MAX_TOOL_ITERATIONS: ${AGENT_MAX_TOOL_ITERATIONS:-3}
+    volumes:
+      - employee_support_agent_documents:/app/data
+      - employee_support_agent_chroma_data:/app/data/chromadb
+    ports:
+      - '${BACKEND_HOST_PORT:-8000}:8000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - employee_support_agent_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deployment/docker/frontend.Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+    container_name: employee-support-agent-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - '${FRONTEND_HOST_PORT:-5173}:80'
+    networks:
+      - employee_support_agent_network
+
+  # Phase 3 (RAG Knowledge Base) — ChromaDB vector store will attach to employee-support-agent-network:
+  # chromadb:
+  #   image: chromadb/chroma:latest
+  #   container_name: employee-support-agent-chromadb
+  #   volumes:
+  #     - employee_support_agent_chroma_data:/chroma/chroma
+  #   networks:
+  #     - employee_support_agent_network
+
+volumes:
+  employee_support_agent_mysql_data:
+    name: employee_support_agent_mysql_data
+  employee_support_agent_documents:
+    name: employee-support-agent-documents
+  employee_support_agent_chroma_data:
+    name: employee-support-agent-chroma-data
+
+networks:
+  employee_support_agent_network:
+    name: employee-support-agent-network
+    driver: bridge

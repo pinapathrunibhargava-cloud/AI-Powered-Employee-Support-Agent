@@ -223,6 +223,20 @@ From the project root (`AI-Powered-Employee-Support-Agent/`):
    docker compose -p employee-support-agent stop
    ```
 
+### Demo Login Credentials
+
+| Field | Employee Account | HR Account |
+|---|---|---|
+| Name | Arun Kumar | Priya Sharma |
+| Employee ID | EMP-1042 | HR-0208 |
+| Email | [arun.kumar@acme-enterprise.demo](mailto:arun.kumar@acme-enterprise.demo) | [priya.sharma@acme-enterprise.demo](mailto:priya.sharma@acme-enterprise.demo) |
+| Password | Employee@2026 | HrAdmin@2026 |
+| Role | Employee | HR |
+
+- **Employee Account**: Accesses employee-facing features, including the AI Support Agent, leave requests, and HR support ticket management.
+- **HR Account**: Accesses HR dashboard features, including leave request approvals/rejections, HR ticket management, employee directory, and knowledge-base document uploads.
+- **Security Note**: These are demonstration credentials for fictional seeded accounts only and must never be reused in production.
+
 ---
 
 ## 10. Run the Backend Separately (Local Development)
@@ -278,36 +292,142 @@ All application endpoints are mounted under `/api/v1` (`auth`, `employee`, `hr`,
 
 ## 14. Testing and Quality Assurance
 
+The commands in this section are written for Windows 10/11 using PowerShell. Linux and macOS users must adapt the commands to their respective shells. All mandatory offline and isolated automated suites run locally **without** Docker, MySQL, `.env`, `GROQ_API_KEY`, manual copying of files into containers, or custom `PYTHONPATH` values.
+
+### 14.1 Fresh Clone Prerequisites and Setup
+
+**Mandatory prerequisites** for local automated testing:
+- **Python `3.12`** (with `pip` and `venv`)
+- **Node.js `20` LTS and `npm`**
+- **Git** and **Windows PowerShell**
+- **Playwright Chromium** browser binary (installed below)
+
+Run the following setup commands **from the repository root** (`AI-Powered-Employee-Support-Agent/`). Both `application/backend/requirements.txt` and `qa-automation/requirements-ui.txt` are installed into the same `application\backend\.venv` intentionally because the isolated Playwright harness (`qa-automation/tests/ui/conftest.py`) launches `isolated_server.py` using `sys.executable` and requires the backend dependencies.
+
 ```powershell
-# Backend Pytest (run from application/backend)
-pytest -v
+# 1. Verify Python 3.12 is installed
+py -3.12 --version
 
-# Frontend Vitest, ESLint & Production Build (run from application/frontend)
-npm test
-npm run lint
-npm run build
+# 2. Create the virtual environment using Python 3.12
+py -3.12 -m venv application\backend\.venv
 
-# Offline QA Suites (run from application/backend)
-pytest -v ../../qa-automation/tests/api/test_api_contracts_offline.py ../../qa-automation/tests/rag ../../qa-automation/tests/agent ../../qa-automation/tests/security
+# 3. Upgrade pip
+.\application\backend\.venv\Scripts\python.exe -m pip install --upgrade pip
 
-# Isolated Playwright E2E (run from application/backend; requires npm ci in application/frontend for the isolated Vite server)
-pip install -r ../../qa-automation/requirements-ui.txt
-python -m playwright install chromium
-pytest ../../qa-automation/tests/ui -v
+# 4. Verify the virtual environment version
+.\application\backend\.venv\Scripts\python.exe --version
+
+# 5. Install backend dependencies using CPU PyTorch
+.\application\backend\.venv\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r application\backend\requirements.txt
+
+# 6. Install Playwright UI dependencies into the same environment
+.\application\backend\.venv\Scripts\python.exe -m pip install -r qa-automation\requirements-ui.txt
+
+# 7. Install Playwright Chromium
+.\application\backend\.venv\Scripts\python.exe -m playwright install chromium
+
+# 8. Install frontend dependencies using npm ci inside application/frontend
+Push-Location application\frontend
+npm ci
+Pop-Location
 ```
 
-*(Controlled live API/integration/Playwright suites under `qa-automation/tests/{api/test_api_live.py,integration,ui_live}` require `LIVE_APP_TESTS=1` against a running stack and live Groq key.)*
+> **Note**: All test commands below invoke `.\application\backend\.venv\Scripts\python.exe` directly, so manual virtual-environment activation is not required.
 
-**Recorded Local Verification Summary** *(observed in local/isolated/controlled runs; other environments may vary)*:
-- Backend Pytest: `33 passed`
-- Frontend Vitest: `41 passed` (`0` ESLint/Vite build errors)
-- Offline QA suites (`api` offline, `rag`, `agent`, `security`): `68 passed`
-- Isolated Playwright UI: `15 passed`
-- Controlled live integration & AI checks: `6 passed`
-- Live zero-mock Playwright UI: `3 passed`
-- **Total Automated**: **`166 passed, 0 failed`** | **Manual UAT (`uat-results.md`)**: **`26 passed, 0 failed, 22 Not Run`** (of `48`)
+### 14.2 Mandatory Offline and Isolated Test Suites
 
-`.github/workflows/ci.yml` is configured and statically validated locally, **but has not yet been executed in a remote GitHub Actions run**.
+Run each suite **from the repository root** using PowerShell (`Push-Location` / `Pop-Location` returns you to the repository root after directory-scoped commands):
+
+```powershell
+# 1. Backend Pytest (33 tests)
+Push-Location application\backend
+.\.venv\Scripts\python.exe -m pytest -v
+Pop-Location
+
+# 2. Frontend Vitest (41 tests — sequential worker flags for stability)
+Push-Location application\frontend
+npx vitest run --maxWorkers=1 --minWorkers=1
+Pop-Location
+
+# 3. Frontend ESLint
+Push-Location application\frontend
+npm run lint
+Pop-Location
+
+# 4. Frontend Production Build
+Push-Location application\frontend
+npm run build
+Pop-Location
+
+# 5. Offline API Contract Tests
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/api/test_api_contracts_offline.py
+
+# 6. RAG Evaluation Tests
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/rag
+
+# 7. Agent Evaluation Tests
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/agent
+
+# 8. Security / Red-Team Tests
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/security
+
+# 9. Isolated Playwright UI Tests (15 tests; spawns ephemeral Uvicorn + Vite)
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/ui
+```
+
+### 14.3 Optional Live Application Tests
+
+The live suites are **optional** and **not required** to run or pass any of the mandatory offline suites in Section 14.2. By default, they are skipped unless `LIVE_APP_TESTS=1` is set.
+
+**Prerequisites for optional live tests**:
+- **Docker Desktop** running the isolated stack from Section 9 (`docker compose -p employee-support-agent up -d --build`) with a valid `GROQ_API_KEY` configured in root `.env` (never expose or commit `.env`).
+- **Port alignment between `.env.example` and live tests**:
+
+  | Service | `.env.example` defaults | Current live-test configuration |
+  |---|---:|---:|
+  | Frontend | 5173 | 5174 |
+  | Backend | 8000 | 8002 |
+  | MySQL | 3306 | 3307 |
+
+  If using the documented default live-test URLs (`http://localhost:5174` and `http://localhost:8002`), configure `FRONTEND_HOST_PORT`, `BACKEND_HOST_PORT`, and `MYSQL_HOST_PORT` in your own root `.env` to match the live-test configuration (or override `LIVE_FRONTEND_URL` and `LIVE_BACKEND_URL` below).
+- **Indexed Knowledge-Base Document**: At least one uploaded and indexed knowledge-base document (via the HR Dashboard) is required for live RAG citation verification.
+
+Run **from the repository root** in PowerShell:
+
+```powershell
+$env:LIVE_APP_TESTS = '1'
+# Optional URL overrides if not using 5174 / 8002:
+# $env:LIVE_FRONTEND_URL = 'http://localhost:5174'
+# $env:LIVE_BACKEND_URL  = 'http://localhost:8002'
+
+# Live API Contract & RBAC Tests
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/api/test_api_live.py
+
+# Live Integration & Controlled AI Checks
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/integration
+
+# Live Zero-Mock Playwright UI Tests
+.\application\backend\.venv\Scripts\python.exe -m pytest -v qa-automation/tests/ui_live
+
+Remove-Item Env:LIVE_APP_TESTS -ErrorAction SilentlyContinue
+```
+
+### 14.4 Recorded Verification Summary
+
+An evaluator can execute the mandatory offline and isolated suites on a fresh machine after installing the prerequisites in Section 14.1. The recorded test counts below represent results from our verified runs and are not a guarantee of identical results on every environment.
+
+| Test Suite | Result |
+|---|---|
+| Backend Pytest | `33 passed` |
+| Frontend Vitest | `41 passed` |
+| Offline QA Suites | `68 passed` |
+| Isolated Playwright UI | `15 passed` |
+| Controlled Live Integration and AI Checks | `6 passed` |
+| Live Zero-Mock Playwright UI | `3 passed` |
+| **Total Automated Tests** | **`166 passed, 0 failed`** |
+
+- **Manual UAT** (`business-analysis/07-backlog-and-uat/uat-results.md`): **`26 passed`**, **`0 failed`**, **`22 not run`** across **`48 total scenarios`**.
+- **GitHub Actions CI**: Git repository initialized, initial commit created and pushed to GitHub, and the full `.github/workflows/ci.yml` workflow manually executed on `main` with all jobs passing (including Playwright) and successful workflow results captured.
 
 ---
 
@@ -342,4 +462,8 @@ pytest ../../qa-automation/tests/ui -v
 
 ## 18. Project Status
 
-Implemented and locally verified integrated capstone prototype (`166` automated tests passed locally, `26/48` manual UAT scenarios passed, live Groq RAG and read-only Agent verified). Ready for Git initialization and remote GitHub Actions validation.
+- Integrated capstone prototype implemented (`AI-Powered Employee Support Agent`).
+- `166` automated tests recorded as passed with `0` failures (`33` Backend Pytest, `41` Frontend Vitest, `68` Offline QA, `15` Isolated Playwright UI, `6` Controlled Live Integration/AI, `3` Live Zero-Mock Playwright UI).
+- Manual UAT (`business-analysis/07-backlog-and-uat/uat-results.md`): `26` passed, `0` failed, `22` not run (`48` total scenarios).
+- Live Groq RAG and read-only Agent verified.
+- Git repository initialized and pushed to GitHub; full GitHub Actions CI workflow (`.github/workflows/ci.yml`) successfully executed on `main`, including Playwright.
